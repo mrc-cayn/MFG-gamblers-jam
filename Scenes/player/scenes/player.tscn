@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cwb5ge20xdd6x"]
+
+[ext_resource type="Script" uid="uid://04a6r5ohvgak" path="res://Scenes/player/scenes/player.gd" id="1_o5yj7"]
+[ext_resource type="Texture2D" uid="uid://djklbg1xyyaqi" path="res://extra/Debug_sprites/64.png" id="1_vxk3u"]
+[ext_resource type="Script" uid="uid://c3i44bupy7dkv" path="res://Scenes/player/scenes/player_movement.gd" id="2_sisf3"]
+[ext_resource type="Script" uid="uid://b0dgw0dmm1sem" path="res://Scenes/player/scenes/ablities.gd" id="4_3j77l"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j7rq2"]
+radius = 32.0
+
+[node name="player" type="CharacterBody2D" unique_id=561864263 groups=["player"]]
+script = ExtResource("1_o5yj7")
+mult_multiplier = null
+speed = null
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=274867221]
+modulate = Color(0, 0.5, 0.3499999, 1)
+texture = ExtResource("1_vxk3u")
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=427300041]
+shape = SubResource("CircleShape2D_j7rq2")
+
+[node name="player_movement" type="Node" parent="." unique_id=1095371132]
+script = ExtResource("2_sisf3")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1445519598]
+zoom = Vector2(-0.8, -0.8)
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+
+[node name="ablities" type="Node" parent="." unique_id=331269369]
+script = ExtResource("4_3j77l")

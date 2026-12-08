@@ -1,1 +1,6 @@
+res://Scenes/player/scenes/player.tscn
+res://Scenes/player/scenes/ablities.gd
+res://globals/global.gd
 res://main.tscn
+res://tile_map.gd
+res://Scenes/player/scenes/player.gd

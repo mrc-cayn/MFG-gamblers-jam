@@ -29,8 +29,7 @@ buses/default_bus_layout=""
 
 [autoload]
 
-G="*res://globals/global.gd"
-Global_scene="*res://globals/global.tscn"
+G="*res://globals/global.tscn"
 Scene_manager="*uid://bkix2rmktgg24"
 Debug="*uid://ciljtrsva6c2k"
 Audio="*uid://ctbcewtmahxhy"

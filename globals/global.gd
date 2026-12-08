@@ -1,1 +1,11 @@
 extends Node
+
+var mult :int = 0
+@export var mult_cooldown := 5
+var player : player
+
+func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player")
+
+func _process(delta: float) -> void:
+	mult = min(11,mult)
