@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d2k1b10h3da5e"]
+
+[ext_resource type="Script" uid="uid://bmtxe04b3oway" path="res://damage_area.gd" id="1_kxkxq"]
+
+[node name="damage_area" type="Area2D" unique_id=913816538]
+script = ExtResource("1_kxkxq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

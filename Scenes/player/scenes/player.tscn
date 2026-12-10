@@ -1,21 +1,103 @@
 [gd_scene format=3 uid="uid://cwb5ge20xdd6x"]
 
 [ext_resource type="Script" uid="uid://04a6r5ohvgak" path="res://Scenes/player/scenes/player.gd" id="1_o5yj7"]
-[ext_resource type="Texture2D" uid="uid://djklbg1xyyaqi" path="res://extra/Debug_sprites/64.png" id="1_vxk3u"]
+[ext_resource type="Texture2D" uid="uid://ds7epv7gu4ykg" path="res://Scenes/player/sprites/anim.png" id="2_se842"]
 [ext_resource type="Script" uid="uid://c3i44bupy7dkv" path="res://Scenes/player/scenes/player_movement.gd" id="2_sisf3"]
+[ext_resource type="Texture2D" uid="uid://jh7t0qka183m" path="res://Scenes/player/sprites/anim_n.png" id="3_vbfun"]
 [ext_resource type="Script" uid="uid://b0dgw0dmm1sem" path="res://Scenes/player/scenes/ablities.gd" id="4_3j77l"]
+[ext_resource type="Shader" uid="uid://c2ukao3gkaunu" path="res://Scenes/player/scenes/shine.gdshader" id="4_rwy5v"]
+[ext_resource type="Texture2D" uid="uid://bs46k11joo5bp" path="res://Scenes/player/sprites/barrier.png" id="4_wkilu"]
+[ext_resource type="Script" uid="uid://c6gcv4bqic08n" path="res://Scenes/player/scenes/ability_tracker.gd" id="5_3j77l"]
+[ext_resource type="Texture2D" uid="uid://drv2o0ip7nu4g" path="res://Scenes/player/sprites/barrier_n.png" id="5_rwy5v"]
+[ext_resource type="Texture2D" uid="uid://byvo3oychqwb1" path="res://Scenes/player/sprites/speed.png" id="7_mabkw"]
+[ext_resource type="Texture2D" uid="uid://84j7qw6fvns2" path="res://Scenes/player/sprites/Gun.png" id="8_g0a0m"]
+[ext_resource type="Texture2D" uid="uid://du7r1iepdi80n" path="res://Scenes/player/sprites/Gun_n.png" id="9_m2eqd"]
+[ext_resource type="Texture2D" uid="uid://dg57y76jx6yvt" path="res://extra/Debug_sprites/256.png" id="10_m2eqd"]
+[ext_resource type="Texture2D" uid="uid://ke1qex2u04ve" path="res://Scenes/player/sprites/Heart.png" id="10_mabkw"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_sljom"]
+diffuse_texture = ExtResource("2_se842")
+normal_texture = ExtResource("3_vbfun")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j7rq2"]
 radius = 32.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wkilu"]
+shader = ExtResource("4_rwy5v")
+shader_parameter/Line_Smoothness = 0.045
+shader_parameter/Line_Width = 0.400000019
+shader_parameter/Brightness = 3.0
+shader_parameter/Rotation_deg = 30.0
+shader_parameter/Distortion = 1.0
+shader_parameter/Speed = 1.0
+shader_parameter/Position = 0.0
+shader_parameter/Position_Min = 0.25
+shader_parameter/Position_Max = 0.5
+shader_parameter/Alpha = 0.42800002033
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_m2eqd"]
+diffuse_texture = ExtResource("4_wkilu")
+normal_texture = ExtResource("5_rwy5v")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_j7rq2"]
+diffuse_texture = ExtResource("8_g0a0m")
+normal_texture = ExtResource("9_m2eqd")
+
+[sub_resource type="Gradient" id="Gradient_1bvp3"]
+offsets = PackedFloat32Array(0, 0.28696236, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g0a0m"]
+gradient = SubResource("Gradient_1bvp3")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.3, 0.2)
+
+[sub_resource type="Animation" id="Animation_g0a0m"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 64, 64)]
+}
+
+[sub_resource type="Animation" id="Animation_sljom"]
+resource_name = "loop"
+length = 2.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.5001, 1, 1.5, 1.5001, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Rect2(0, 0, 64, 64), Rect2(0, 0, 64, 64), Rect2(64, 0, 64, 64), Rect2(64, 0, 64, 64), Rect2(64, 0, 64, 64), Rect2(192, 0, 64, 64), Rect2(192, 0, 64, 64)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_se842"]
+_data = {
+&"RESET": SubResource("Animation_g0a0m"),
+&"loop": SubResource("Animation_sljom")
+}
+
 [node name="player" type="CharacterBody2D" unique_id=561864263 groups=["player"]]
 script = ExtResource("1_o5yj7")
-mult_multiplier = null
-speed = null
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=274867221]
-modulate = Color(0, 0.5, 0.3499999, 1)
-texture = ExtResource("1_vxk3u")
+texture = SubResource("CanvasTexture_sljom")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=427300041]
 shape = SubResource("CircleShape2D_j7rq2")
@@ -23,10 +105,73 @@ shape = SubResource("CircleShape2D_j7rq2")
 [node name="player_movement" type="Node" parent="." unique_id=1095371132]
 script = ExtResource("2_sisf3")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1445519598]
-zoom = Vector2(-0.8, -0.8)
-position_smoothing_enabled = true
-position_smoothing_speed = 2.0
-
 [node name="ablities" type="Node" parent="." unique_id=331269369]
 script = ExtResource("4_3j77l")
+
+[node name="ability tracker" type="Node2D" parent="." unique_id=1314921428]
+script = ExtResource("5_3j77l")
+
+[node name="stun_node" type="Node2D" parent="ability tracker" unique_id=1025403763]
+
+[node name="explode_node" type="Node2D" parent="ability tracker" unique_id=803588503]
+
+[node name="armour_node" type="Node2D" parent="ability tracker" unique_id=108987424]
+
+[node name="Sprite2D" type="Sprite2D" parent="ability tracker/armour_node" unique_id=100995370]
+material = SubResource("ShaderMaterial_wkilu")
+scale = Vector2(1.2, 1.2)
+texture = SubResource("CanvasTexture_m2eqd")
+
+[node name="attract_node" type="Node2D" parent="ability tracker" unique_id=547958674]
+
+[node name="ultimate_node" type="Node2D" parent="ability tracker" unique_id=1524365302]
+
+[node name="mult_multiplier_node" type="Node2D" parent="ability tracker" unique_id=1313346283]
+
+[node name="Sprite2D2" type="Sprite2D" parent="ability tracker/mult_multiplier_node" unique_id=1011114504]
+position = Vector2(-16, 16)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_mabkw")
+
+[node name="speed_node" type="Node2D" parent="ability tracker" unique_id=940425849]
+
+[node name="Sprite2D" type="Sprite2D" parent="ability tracker/speed_node" unique_id=1301331064]
+position = Vector2(0, -8)
+rotation = -0.7853982
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_mabkw")
+
+[node name="Gun" type="Sprite2D" parent="." unique_id=108399871]
+position = Vector2(0, 9.536743e-07)
+rotation = 1.5707964
+scale = Vector2(1.5, 1.5000002)
+texture = SubResource("CanvasTexture_j7rq2")
+offset = Vector2(0, -10.666668)
+
+[node name="PointLight2D2" type="PointLight2D" parent="Gun" unique_id=732500826]
+position = Vector2(-1.5523867e-05, -133.33331)
+rotation = 0.7853981
+scale = Vector2(0.99999994, 0.99999994)
+energy = 0.3
+texture = ExtResource("10_m2eqd")
+texture_scale = 0.6
+
+[node name="PointLight2D" type="PointLight2D" parent="Gun" unique_id=1694462023]
+position = Vector2(-9.96088e-06, -213.33331)
+energy = 3.0
+texture = SubResource("GradientTexture2D_g0a0m")
+texture_scale = 7.0
+
+[node name="Camera2D" type="Camera2D" parent="Gun" unique_id=1445519598]
+position = Vector2(0, 64)
+rotation = 9.424778
+ignore_rotation = false
+zoom = Vector2(0.8, 0.8)
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+rotation_smoothing_enabled = true
+rotation_smoothing_speed = 0.1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1375096071]
+libraries/ = SubResource("AnimationLibrary_se842")
+speed_scale = 8.0

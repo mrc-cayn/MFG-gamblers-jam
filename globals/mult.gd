@@ -11,8 +11,12 @@ func _ready() -> void:
 	
 	pass # Replace with function body.
 
+func _process(delta: float) -> void:
+	mult_timer.wait_time = G.mult_cooldown
+	mult_bar.value = G.mult
 
 func _on_mult_timer_timeout() -> void:
+	
 	G.mult += 1
-	mult_bar.value = G.mult
+	
 	pass # Replace with function body.

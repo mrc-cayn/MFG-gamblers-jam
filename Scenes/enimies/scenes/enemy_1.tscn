@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://085ymuc2tiq7"]
+
+[ext_resource type="Script" uid="uid://d3vjj7b1q75bq" path="res://enemy.gd" id="1_idx74"]
+[ext_resource type="Texture2D" uid="uid://d077mdo45j7yd" path="res://Scenes/enimies/sprites/enemy_1_idle.png" id="2_6g78y"]
+[ext_resource type="Texture2D" uid="uid://v8vk0shprtv3" path="res://Scenes/enimies/sprites/enemy_1_idle_n.png" id="3_5dap0"]
+[ext_resource type="Script" uid="uid://3f72qfbfw3jv" path="res://Scenes/enimies/scenes/enemy_movement.gd" id="4_6g78y"]
+[ext_resource type="Script" uid="uid://bel0rmu0e4lbr" path="res://Scenes/enimies/scenes/enemy_attack_1.gd" id="5_5dap0"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_j7rq2"]
+diffuse_texture = ExtResource("2_6g78y")
+normal_texture = ExtResource("3_5dap0")
+
+[sub_resource type="Animation" id="Animation_idx74"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 48, 48)]
+}
+
+[sub_resource type="Animation" id="Animation_6g78y"]
+resource_name = "idle"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75),
+"transitions": PackedFloat32Array(120, 120, 120, 120),
+"update": 0,
+"values": [Rect2(0, 0, 48, 48), Rect2(48, 0, 48, 48), Rect2(96, 0, 48, 48), Rect2(145, 0, 48, 48)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5dap0"]
+_data = {
+&"RESET": SubResource("Animation_idx74"),
+&"idle": SubResource("Animation_6g78y")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j7rq2"]
+radius = 24.0
+
+[node name="enemy_1" type="CharacterBody2D" unique_id=952183743 groups=["enemy"]]
+position = Vector2(0, 32)
+scale = Vector2(2, 2)
+script = ExtResource("1_idx74")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1468327509]
+position = Vector2(0, -16)
+texture = SubResource("CanvasTexture_j7rq2")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 48)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1520875844]
+libraries/ = SubResource("AnimationLibrary_5dap0")
+autoplay = &"idle"
+
+[node name="enemy_movement" type="Node2D" parent="." unique_id=690845485]
+script = ExtResource("4_6g78y")
+
+[node name="enemy_attack_1" type="Node2D" parent="." unique_id=67358588 node_paths=PackedStringArray("_enemy", "animation_player", "sprite")]
+script = ExtResource("5_5dap0")
+_enemy = NodePath("..")
+animation_player = NodePath("../AnimationPlayer")
+sprite = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=820193767]
+position = Vector2(0, -16)
+shape = SubResource("CircleShape2D_j7rq2")

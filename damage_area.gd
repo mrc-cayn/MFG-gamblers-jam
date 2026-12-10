@@ -1,0 +1,26 @@
+extends Area2D
+
+@export var damage_amount := 1
+@export var enemy_only := false
+@export var source : Node2D
+
+func _on_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		if enemy_only == true:
+			return
+		damage_player(body,damage_amount)
+	if body.is_in_group("enemy"):
+		damage_enemy(body,damage_amount)
+	pass # Replace with function body.
+
+func damage_player(body : player,amount:int):
+	print("player_damage",amount)
+	body.damage(damage_amount)
+	if source != null:
+		await get_tree().create_timer(0.15).timeout
+		get_tree().create_tween().tween_property(source,"modulate:a",0,0.1)
+		source.queue_free()
+	queue_free()
+
+func damage_enemy(body : enemy,amount:int):
+	body.damage(damage_amount)
