@@ -22,12 +22,13 @@ func _physics_process(delta: float) -> void:
 	move(dir)
 	pass
 
+
 func set_gun_rotation():
 	gun.global_rotation = gun.global_position.direction_to(
-		_player.get_global_mouse_position()).angle()-PI/2
+		_player.get_global_mouse_position()).angle()+PI/2
 
 func move(_dir):
-	_player.velocity = speed * dir
+	_player.velocity = speed * dir * get_physics_process_delta_time()*60
 	_player.move_and_slide()
 
 func get_mouse_dir() -> Vector2:

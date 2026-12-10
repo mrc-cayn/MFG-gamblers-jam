@@ -14,13 +14,16 @@
 [ext_resource type="Texture2D" uid="uid://du7r1iepdi80n" path="res://Scenes/player/sprites/Gun_n.png" id="9_m2eqd"]
 [ext_resource type="Texture2D" uid="uid://dg57y76jx6yvt" path="res://extra/Debug_sprites/256.png" id="10_m2eqd"]
 [ext_resource type="Texture2D" uid="uid://ke1qex2u04ve" path="res://Scenes/player/sprites/Heart.png" id="10_mabkw"]
+[ext_resource type="Texture2D" uid="uid://djklbg1xyyaqi" path="res://extra/Debug_sprites/64.png" id="10_p7yk0"]
+[ext_resource type="Script" uid="uid://bmtxe04b3oway" path="res://damage_area.gd" id="16_37ees"]
+[ext_resource type="PackedScene" uid="uid://c0puku1yaguje" path="res://Scenes/spawner/spawner.tscn" id="17_vu1k5"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_sljom"]
 diffuse_texture = ExtResource("2_se842")
 normal_texture = ExtResource("3_vbfun")
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_j7rq2"]
-radius = 32.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5wkcb"]
+size = Vector2(48, 48)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wkilu"]
 shader = ExtResource("4_rwy5v")
@@ -91,6 +94,47 @@ _data = {
 &"loop": SubResource("Animation_sljom")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vu1k5"]
+size = Vector2(80, 80)
+
+[sub_resource type="Animation" id="Animation_37ees"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_vu1k5"]
+resource_name = "loop"
+length = 0.7
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(0.8408964, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0kgpi"]
+_data = {
+&"RESET": SubResource("Animation_37ees"),
+&"loop": SubResource("Animation_vu1k5")
+}
+
 [node name="player" type="CharacterBody2D" unique_id=561864263 groups=["player"]]
 script = ExtResource("1_o5yj7")
 
@@ -100,10 +144,11 @@ region_enabled = true
 region_rect = Rect2(0, 0, 64, 64)
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=427300041]
-shape = SubResource("CircleShape2D_j7rq2")
+shape = SubResource("RectangleShape2D_5wkcb")
 
 [node name="player_movement" type="Node" parent="." unique_id=1095371132]
 script = ExtResource("2_sisf3")
+speed = 0.0
 
 [node name="ablities" type="Node" parent="." unique_id=331269369]
 script = ExtResource("4_3j77l")
@@ -123,6 +168,10 @@ scale = Vector2(1.2, 1.2)
 texture = SubResource("CanvasTexture_m2eqd")
 
 [node name="attract_node" type="Node2D" parent="ability tracker" unique_id=547958674]
+
+[node name="Sprite2D" type="Sprite2D" parent="ability tracker/attract_node" unique_id=965046527]
+modulate = Color(1, 0, 0, 0.28235295)
+texture = ExtResource("10_p7yk0")
 
 [node name="ultimate_node" type="Node2D" parent="ability tracker" unique_id=1524365302]
 
@@ -175,3 +224,23 @@ rotation_smoothing_speed = 0.1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1375096071]
 libraries/ = SubResource("AnimationLibrary_se842")
 speed_scale = 8.0
+
+[node name="damage_area" type="Area2D" parent="." unique_id=486683266]
+script = ExtResource("16_37ees")
+enemy_only = true
+metadata/_custom_type_script = "uid://bmtxe04b3oway"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damage_area" unique_id=1511632650]
+shape = SubResource("RectangleShape2D_vu1k5")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1749566710]
+
+[node name="spawner" parent="Node2D" unique_id=79159721 instance=ExtResource("17_vu1k5")]
+position = Vector2(0, -1088)
+rotation = -2.3707533
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D" unique_id=279695717]
+libraries/ = SubResource("AnimationLibrary_0kgpi")
+autoplay = &"loop"
+
+[connection signal="body_entered" from="damage_area" to="." method="_on_damage_area_body_entered"]

@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 class_name enemy
 
-@onready var health := 1
+@export var health := 3
 
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -17,6 +17,7 @@ func damage(amount):
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	modulate.s = 2/(health+1)
 	if health <= 0:
 		die()
 	pass

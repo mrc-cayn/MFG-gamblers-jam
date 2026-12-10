@@ -48,7 +48,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j7rq2"]
-radius = 24.0
+radius = 16.0
 
 [node name="enemy_1" type="CharacterBody2D" unique_id=952183743 groups=["enemy"]]
 position = Vector2(0, 32)
@@ -66,15 +66,28 @@ region_rect = Rect2(0, 0, 48, 48)
 libraries/ = SubResource("AnimationLibrary_5dap0")
 autoplay = &"idle"
 
-[node name="enemy_movement" type="Node2D" parent="." unique_id=690845485]
+[node name="enemy_movement" type="Node2D" parent="." unique_id=690845485 node_paths=PackedStringArray("_enemy", "animation_player", "sprite")]
 script = ExtResource("4_6g78y")
-
-[node name="enemy_attack_1" type="Node2D" parent="." unique_id=67358588 node_paths=PackedStringArray("_enemy", "animation_player", "sprite")]
-script = ExtResource("5_5dap0")
+speed = 120
+distance = 480
 _enemy = NodePath("..")
 animation_player = NodePath("../AnimationPlayer")
 sprite = NodePath("../Sprite2D")
 
+[node name="enemy_attack_1" type="Node2D" parent="." unique_id=67358588 node_paths=PackedStringArray("_enemy", "animation_player", "sprite")]
+script = ExtResource("5_5dap0")
+distance = 512
+_enemy = NodePath("..")
+animation_player = NodePath("../AnimationPlayer")
+sprite = NodePath("../Sprite2D")
+attack_cooldown = 1.0
+
+[node name="attack_timer" type="Timer" parent="enemy_attack_1" unique_id=213850588]
+one_shot = true
+autostart = true
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=820193767]
 position = Vector2(0, -16)
 shape = SubResource("CircleShape2D_j7rq2")
+
+[connection signal="timeout" from="enemy_attack_1/attack_timer" to="enemy_attack_1" method="_on_attack_timer_timeout"]

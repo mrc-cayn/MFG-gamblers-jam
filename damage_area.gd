@@ -1,8 +1,17 @@
 extends Area2D
 
+class_name damage_area
+
+
 @export var damage_amount := 1
 @export var enemy_only := false
 @export var source : Node2D
+
+func _ready() -> void:
+	if source != null:
+		get_tree().create_tween().tween_property(source,"modulate:a",0,7)
+		await get_tree().create_timer(5).timeout
+		source.queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
@@ -14,13 +23,17 @@ func _on_body_entered(body: Node2D) -> void:
 	pass # Replace with function body.
 
 func damage_player(body : player,amount:int):
-	print("player_damage",amount)
+	#print("player_damage",amount)
 	body.damage(damage_amount)
 	if source != null:
-		await get_tree().create_timer(0.15).timeout
 		get_tree().create_tween().tween_property(source,"modulate:a",0,0.1)
+		await get_tree().create_timer(0.15).timeout
 		source.queue_free()
 	queue_free()
 
 func damage_enemy(body : enemy,amount:int):
 	body.damage(damage_amount)
+	if source != null:
+		get_tree().create_tween().tween_property(source,"modulate:a",0,0.1)
+		await get_tree().create_timer(0.15).timeout
+		source.queue_free()

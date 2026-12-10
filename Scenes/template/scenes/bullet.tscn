@@ -43,8 +43,8 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_j7rq2"]
 radius = 8.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_5dap0"]
-radius = 4.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iewko"]
+size = Vector2(8, 8)
 
 [node name="bullet" type="RigidBody2D" unique_id=41883059]
 gravity_scale = 0.0
@@ -65,4 +65,4 @@ shape = SubResource("CircleShape2D_j7rq2")
 texture = ExtResource("1_5wkcb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1346075454]
-shape = SubResource("CircleShape2D_5dap0")
+shape = SubResource("RectangleShape2D_iewko")

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c0puku1yaguje"]
+
+[ext_resource type="Script" uid="uid://ccg6tgqmntxug" path="res://Scenes/spawner/spawner.gd" id="1_u4pts"]
+
+[node name="spawner" type="Node2D" unique_id=79159721]
+script = ExtResource("1_u4pts")
+
+[node name="spawn_timer" type="Timer" parent="." unique_id=2137694692]
+wait_time = 5.0
+autostart = true
+
+[node name="wave_timer" type="Timer" parent="." unique_id=1591831144]
+wait_time = 30.0
+autostart = true
+
+[connection signal="timeout" from="spawn_timer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="timeout" from="wave_timer" to="." method="_on_wave_timer_timeout"]

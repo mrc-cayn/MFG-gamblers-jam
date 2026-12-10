@@ -1,8 +1,9 @@
-res://Scenes/enimies/scenes/enemy_attack_1.gd
-res://Scenes/enimies/scenes/enemy_1.tscn
+res://globals/global.tscn
 res://globals/wave.gdshader
 res://Scenes/player/scenes/shine.gdshader
-res://Scenes/template/scenes/bullet.tscn
-res://damage_area.gd
-res://Scenes/enimies/scenes/enemy_movement.gd
+res://Scenes/spawner/spawner.tscn
+res://Scenes/spawner/spawner.gd
 res://Scenes/player/scenes/player.tscn
+res://Scenes/player/scenes/stun.tscn
+res://globals/global.gd
+res://Scenes/player/scenes/ablities.gd

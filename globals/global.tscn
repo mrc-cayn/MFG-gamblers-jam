@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://7e8s4sx6nj3l" path="res://globals/global.gd" id="1_mqaw6"]
 [ext_resource type="Script" uid="uid://crtr5pfb0u2f2" path="res://globals/mult.gd" id="2_n6jmf"]
-[ext_resource type="Theme" path="res://Resources/themes/GameTheme.tres" id="3_ltp0y"]
+[ext_resource type="Theme" uid="uid://0r0bfmjm70pu" path="res://Resources/themes/GameTheme.tres" id="3_ltp0y"]
 [ext_resource type="Texture2D" uid="uid://c4cn4vaob8k1p" path="res://assets/sprites/ui/bar_under_2png.png" id="4_ltp0y"]
+[ext_resource type="FontFile" uid="uid://dr2xra1lw8enu" path="res://Resources/Fonts/OSPixelSans.ttf" id="4_njoy1"]
 [ext_resource type="Script" uid="uid://v6g0dfjm3lyv" path="res://globals/health.gd" id="6_njoy1"]
 [ext_resource type="Shader" uid="uid://dbvy7wagn6b8" path="res://globals/wave.gdshader" id="7_njoy1"]
 
@@ -37,12 +38,13 @@ anchor_left = -0.14814815
 anchor_top = -0.041666668
 anchor_right = -0.14814815
 anchor_bottom = -0.041666668
-offset_left = 400.0
+offset_left = 392.0
 offset_top = 680.0
-offset_right = 624.0
+offset_right = 616.0
 offset_bottom = 740.0
 theme = ExtResource("3_ltp0y")
-theme_override_font_sizes/normal_font_size = 24
+theme_override_fonts/normal_font = ExtResource("4_njoy1")
+theme_override_font_sizes/normal_font_size = 50
 text = "Mult : "
 fit_content = true
 scroll_active = false
@@ -69,12 +71,13 @@ anchor_left = -0.14814815
 anchor_top = -0.041666668
 anchor_right = -0.14814815
 anchor_bottom = -0.041666668
-offset_left = 16.0
+offset_left = 8.0
 offset_top = 16.0
-offset_right = 240.0
+offset_right = 232.0
 offset_bottom = 76.0
 theme = ExtResource("3_ltp0y")
-theme_override_font_sizes/normal_font_size = 24
+theme_override_fonts/normal_font = ExtResource("4_njoy1")
+theme_override_font_sizes/normal_font_size = 48
 text = "Health:"
 fit_content = true
 scroll_active = false
