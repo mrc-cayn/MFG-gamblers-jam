@@ -1,5 +1,7 @@
 extends Node2D
 
+class_name enemy_attack
+
 @export var distance = 320
 @export var _enemy : enemy 
 @export var animation_player : AnimationPlayer

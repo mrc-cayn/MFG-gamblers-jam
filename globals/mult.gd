@@ -16,7 +16,6 @@ func _process(delta: float) -> void:
 	mult_bar.value = G.mult
 
 func _on_mult_timer_timeout() -> void:
-	print("lol")
 	G.mult += 1
 	
 	pass # Replace with function body.

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c8i6dc1pcuh3p" path="res://tile_map.gd" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://085ymuc2tiq7" path="res://Scenes/enimies/scenes/enemy_1.tscn" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://db30yg65eegbs" path="res://Scenes/template/scenes/bullet.tscn" id="6_7mycd"]
+[ext_resource type="PackedScene" uid="uid://hfalaa4ybfl5" path="res://Scenes/player/scenes/explode.tscn" id="7_272bh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
 texture = ExtResource("3_h2yge")
@@ -15,21 +16,6 @@ texture_region_size = Vector2i(160, 160)
 [sub_resource type="TileSet" id="TileSet_0xm2m"]
 tile_size = Vector2i(160, 160)
 sources/0 = SubResource("TileSetAtlasSource_1bvp3")
-
-[sub_resource type="Environment" id="Environment_7mycd"]
-background_mode = 3
-tonemap_mode = 3
-tonemap_white = 6.0
-glow_enabled = true
-glow_normalized = true
-glow_intensity = 4.0
-glow_blend_mode = 0
-glow_hdr_threshold = 0.6
-glow_hdr_scale = 1.0
-glow_hdr_luminance_cap = 0.1
-adjustment_enabled = true
-adjustment_contrast = 1.1
-adjustment_saturation = 1.2
 
 [node name="main" type="Node2D" unique_id=2046982676]
 script = ExtResource("1_ig7tw")
@@ -60,5 +46,5 @@ position = Vector2(-168, 152)
 [node name="enemy_3" parent="." unique_id=1693212535 instance=ExtResource("5_lquwl")]
 position = Vector2(-240, -216)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1471228462]
-environment = SubResource("Environment_7mycd")
+[node name="explode" parent="." unique_id=1622266326 instance=ExtResource("7_272bh")]
+position = Vector2(408, 32)

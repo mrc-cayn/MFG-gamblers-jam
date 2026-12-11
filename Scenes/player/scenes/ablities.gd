@@ -12,9 +12,11 @@ class_name player_abilities
 @export var speed:= ["speed",2,3,10]
 @export var mult_multiplier := ["mult_multiplier",-3,3,6]
 @export var armour := ["armour",3,true,10]
-@export var attract := ["attract",-5,1.5,10]
-@export var stun := ["attract",1,10]
+@export var attract := ["attract",-4,2,10]
+@export var stun := ["stun",2,1]
+@export var explode := ["explode",4,1]
 @export var stun_scene := preload("res://Scenes/player/scenes/stun.tscn")
+@export var explode_scene := preload("res://Scenes/player/scenes/explode.tscn")
 
 
 # Called when the node enters the scene tree for the first time.
@@ -54,8 +56,13 @@ multiplier:float = 1,time:float = 0.0 ,target:player = _player,type2:String ="")
 	
 	if type == "stun":
 		var stun_object:aoe_attack = stun_scene.instantiate()
+		get_parent().add_sibling(stun_object)
 		stun_object.global_position = _player.global_position
-		get_parent().get_parent().add_sibling(stun_object)
+	
+	if type == "explode":
+		var explode_object = explode_scene.instantiate()
+		get_parent().add_sibling(explode_object)
+		explode_object.global_position = _player.global_position
 	pass
 
 func set_player_value(_type:String,
@@ -84,4 +91,6 @@ func _process(delta: float) -> void:
 		apply_ability.callv(attract)
 	if Input.is_action_just_pressed("1"):
 		apply_ability.callv(stun)
+	if Input.is_action_just_pressed("2"):
+		apply_ability.callv(explode)
 	pass

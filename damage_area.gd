@@ -14,6 +14,7 @@ func _ready() -> void:
 		source.queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
+	print(body)
 	if body.is_in_group("player"):
 		if enemy_only == true:
 			return
@@ -26,14 +27,19 @@ func damage_player(body : player,amount:int):
 	#print("player_damage",amount)
 	body.damage(damage_amount)
 	if source != null:
-		get_tree().create_tween().tween_property(source,"modulate:a",0,0.1)
-		await get_tree().create_timer(0.15).timeout
-		source.queue_free()
+		hit_anim()
 	queue_free()
 
 func damage_enemy(body : enemy,amount:int):
 	body.damage(damage_amount)
+	print("enemy_damage",damage_amount)
 	if source != null:
-		get_tree().create_tween().tween_property(source,"modulate:a",0,0.1)
-		await get_tree().create_timer(0.15).timeout
-		source.queue_free()
+		hit_anim()
+
+
+func hit_anim():
+	$"../GPUParticles2D".emitting = true
+	$"../GPUParticles2D".reparent(get_parent())
+	get_tree().create_tween().tween_property(source,"modulate:a",0,0.1)
+	await get_tree().create_timer(0.15).timeout
+	source.queue_free()

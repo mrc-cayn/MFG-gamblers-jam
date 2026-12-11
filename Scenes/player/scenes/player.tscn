@@ -137,6 +137,7 @@ _data = {
 
 [node name="player" type="CharacterBody2D" unique_id=561864263 groups=["player"]]
 script = ExtResource("1_o5yj7")
+knockback = 0.8
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=274867221]
 texture = SubResource("CanvasTexture_sljom")
@@ -201,13 +202,13 @@ offset = Vector2(0, -10.666668)
 position = Vector2(-1.5523867e-05, -133.33331)
 rotation = 0.7853981
 scale = Vector2(0.99999994, 0.99999994)
-energy = 0.3
+energy = 1.2
 texture = ExtResource("10_m2eqd")
 texture_scale = 0.6
 
 [node name="PointLight2D" type="PointLight2D" parent="Gun" unique_id=1694462023]
 position = Vector2(-9.96088e-06, -213.33331)
-energy = 3.0
+energy = 5.0
 texture = SubResource("GradientTexture2D_g0a0m")
 texture_scale = 7.0
 
@@ -227,6 +228,7 @@ speed_scale = 8.0
 
 [node name="damage_area" type="Area2D" parent="." unique_id=486683266]
 script = ExtResource("16_37ees")
+damage_amount = 3
 enemy_only = true
 metadata/_custom_type_script = "uid://bmtxe04b3oway"
 

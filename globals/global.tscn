@@ -15,6 +15,7 @@ colors = PackedColorArray(0.16078432, 0.6784314, 1, 1, 1, 0, 0.3019608, 1)
 gradient = SubResource("Gradient_njoy1")
 width = 240
 height = 24
+fill_from = Vector2(0.175, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_gopdk"]
 shader = ExtResource("7_njoy1")
@@ -23,6 +24,132 @@ shader = ExtResource("7_njoy1")
 gradient = SubResource("Gradient_njoy1")
 width = 240
 height = 24
+
+[sub_resource type="Animation" id="Animation_njoy1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mult/MultBar:texture_progress:fill_from")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.175, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("mult/MultBar:texture_progress:fill_to")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("health/healthbar:texture_progress:fill_from")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("health/healthbar:texture_progress:fill_to")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_gopdk"]
+resource_name = "bar_loop"
+length = 5.0
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("mult/MultBar:texture_progress:fill_from")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6666667, 1.9, 2.9333334, 3.1333334, 4.733333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 2.2973967, 1),
+"update": 0,
+"values": [Vector2(0.175, 0), Vector2(0, 0.045), Vector2(0, 0), Vector2(0, 1.685), Vector2(8.85, -2.935), Vector2(0, 2.765)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("mult/MultBar:texture_progress:fill_to")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.0333333, 2, 3.9333334, 4.2, 4.9666667),
+"transitions": PackedFloat32Array(1, 0.3077861, 0.3077861, 1, 0.3077861, 0.3077861),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1.02, 0), Vector2(-0.525, 0), Vector2(1, 0), Vector2(0.375, 0), Vector2(19.54, -18.21)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("health/healthbar:texture_progress:fill_from")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0.045), Vector2(0, 1.685), Vector2(0, 2.765), Vector2(8.85, -2.935)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("health/healthbar:texture_progress:fill_to")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(0.375, 0), Vector2(1.02, 0), Vector2(-0.525, 0), Vector2(19.54, -18.21)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xgijr"]
+_data = {
+&"RESET": SubResource("Animation_njoy1"),
+&"bar_loop": SubResource("Animation_gopdk")
+}
+
+[sub_resource type="Environment" id="Environment_njoy1"]
+background_mode = 3
+tonemap_mode = 3
+tonemap_white = 6.0
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 4.0
+glow_blend_mode = 0
+glow_hdr_threshold = 0.6
+glow_hdr_scale = 1.0
+glow_hdr_luminance_cap = 0.1
+adjustment_enabled = true
+adjustment_brightness = 0.7
+adjustment_contrast = 1.1
+adjustment_saturation = 1.2
 
 [node name="Global" type="Node" unique_id=1212596302]
 script = ExtResource("1_mqaw6")
@@ -92,5 +219,12 @@ max_value = 11.0
 value = 11.0
 texture_under = ExtResource("4_ltp0y")
 texture_progress = SubResource("GradientTexture2D_gopdk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI" unique_id=1198542729]
+libraries/ = SubResource("AnimationLibrary_xgijr")
+autoplay = &"bar_loop"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=737322349]
+environment = SubResource("Environment_njoy1")
 
 [connection signal="timeout" from="UI/mult/mult_timer" to="UI/mult" method="_on_mult_timer_timeout"]

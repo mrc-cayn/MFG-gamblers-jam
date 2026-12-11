@@ -50,13 +50,52 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_j7rq2"]
 radius = 16.0
 
-[node name="enemy_1" type="CharacterBody2D" unique_id=952183743 groups=["enemy"]]
-position = Vector2(0, 32)
+[sub_resource type="Curve" id="Curve_5dap0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5365721, 0.9921875), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_iewko"]
+curve = SubResource("Curve_5dap0")
+
+[sub_resource type="Curve" id="Curve_5s5f7"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4317686, 1), 0.0, 0.0, 0, 0, Vector2(0.6937773, 0.5279018), 0.0, 0.0, 0, 0, Vector2(0.8902838, 0.46540183), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_5dap0"]
+curve = SubResource("Curve_5s5f7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cq25n"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 8.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angular_velocity_min = -720.0
+angular_velocity_max = 719.99994
+radial_velocity_min = 359.99997
+radial_velocity_max = 599.99994
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 59.999996
+radial_accel_max = 140.0
+tangential_accel_min = -90.0
+tangential_accel_max = 89.99999
+scale_min = 10.0
+scale_max = 14.0
+scale_curve = SubResource("CurveTexture_5dap0")
+color = Color(1, 0, 0.21782207, 1)
+alpha_curve = SubResource("CurveTexture_iewko")
+hue_variation_min = -0.11000002
+hue_variation_max = 0.089999974
+
+[node name="enemy_1" type="CharacterBody2D" unique_id=952183743 node_paths=PackedStringArray("_enemy_movement", "_enemy_attack") groups=["enemy"]]
 scale = Vector2(2, 2)
 script = ExtResource("1_idx74")
+_enemy_movement = NodePath("enemy_movement")
+_enemy_attack = NodePath("enemy_attack_1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1468327509]
-position = Vector2(0, -16)
 texture = SubResource("CanvasTexture_j7rq2")
 offset = Vector2(0, -8)
 region_enabled = true
@@ -80,14 +119,26 @@ distance = 512
 _enemy = NodePath("..")
 animation_player = NodePath("../AnimationPlayer")
 sprite = NodePath("../Sprite2D")
-attack_cooldown = 1.0
+attack_cooldown = 3.0
+t_attack_cooldown = null
+attack_time = null
+bullet_speed = null
+t_bullet_speed = null
 
 [node name="attack_timer" type="Timer" parent="enemy_attack_1" unique_id=213850588]
 one_shot = true
 autostart = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=820193767]
-position = Vector2(0, -16)
 shape = SubResource("CircleShape2D_j7rq2")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=334233618]
+emitting = false
+amount = 12
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.8
+fixed_fps = 8
+process_material = SubResource("ParticleProcessMaterial_cq25n")
 
 [connection signal="timeout" from="enemy_attack_1/attack_timer" to="enemy_attack_1" method="_on_attack_timer_timeout"]

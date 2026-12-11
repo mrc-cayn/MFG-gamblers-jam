@@ -1,5 +1,7 @@
 extends Node2D
 
+class_name enemy_movement
+
 @export var speed = 320
 var t_speed = 320
 @export var distance = 320
