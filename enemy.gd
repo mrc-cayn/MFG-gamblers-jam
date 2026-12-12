@@ -9,6 +9,7 @@ class_name enemy
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var gpu_particles_2d: GPUParticles2D = $GPUParticles2D
+var fx_obj = preload("res://Scenes/rich_text_label.tscn") 
 
 var max_helath := 1
 # Called when the node enters the scene tree for the first time.
@@ -17,6 +18,10 @@ func _ready() -> void:
 	pass # Replace with function body.
 
 func damage(amount):
+	var obj :show_fx= fx_obj.instantiate()
+	obj.global_position = global_position
+	obj.show_fx(amount,Color.FIREBRICK)
+	get_parent().add_child(obj)
 	health -= amount
 	health = max(0,health)
 

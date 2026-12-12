@@ -20,3 +20,7 @@ res://Scenes/player/scenes/stun.tscn
 res://Resources/Shaders/sqiggle.tres
 res://Resources/Shaders/sqiggle.gdshader
 res://Scenes/enimies/scenes/enemy_movement.gd
+res://Resources/themes/GameTheme.tres
+res://rich_text_label.gd
+res://Scenes/Menu's/Main_menu/main_menu.tscn
+res://Scenes/rich_text_label.tscn
