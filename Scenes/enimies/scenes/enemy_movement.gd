@@ -23,8 +23,7 @@ func get_target_pos():
 	return pos
 
 func _physics_process(delta: float) -> void:
-	speed = t_speed*G.enemy_speed_multiplier
-	distance = t_distance/G.enemy_speed_multiplier
+	distance = t_distance/(G.enemy_speed_multiplier**0.5)
 	dir = global_position.direction_to(G.player.global_position).normalized()
 	if global_position != get_target_pos():
 		move(global_position.direction_to(get_target_pos()))

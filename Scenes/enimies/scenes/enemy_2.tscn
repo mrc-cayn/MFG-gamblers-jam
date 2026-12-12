@@ -1,0 +1,301 @@
+[gd_scene format=3 uid="uid://di51wjnawq0n3"]
+
+[ext_resource type="Script" uid="uid://d3vjj7b1q75bq" path="res://enemy.gd" id="1_4ditt"]
+[ext_resource type="Texture2D" uid="uid://idhlupwcf8jt" path="res://Scenes/player/sprites/Sprite-0002-Sheet.png" id="2_mcgxs"]
+[ext_resource type="Texture2D" uid="uid://c3r240uj7l8m2" path="res://Scenes/player/sprites/Sprite-0002-Sheet_n.png" id="3_56xpy"]
+[ext_resource type="Script" uid="uid://3f72qfbfw3jv" path="res://Scenes/enimies/scenes/enemy_movement.gd" id="4_bqlaw"]
+[ext_resource type="Script" uid="uid://o6svnw2rrkf2" path="res://Scenes/enimies/scenes/enemy_2_special.gd" id="5_fstqa"]
+[ext_resource type="Texture2D" uid="uid://cdeojpvwewibc" path="res://Resources/themes/light.tres" id="6_fstqa"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_mcgxs"]
+diffuse_texture = ExtResource("2_mcgxs")
+normal_texture = ExtResource("3_56xpy")
+
+[sub_resource type="Animation" id="Animation_idx74"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Rect2(0, 0, 64, 64)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PointLight2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 8)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PointLight2D2:energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
+}
+
+[sub_resource type="Animation" id="Animation_6g78y"]
+resource_name = "idle"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:region_rect")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1),
+"transitions": PackedFloat32Array(120, 120, 120, 120, 1),
+"update": 0,
+"values": [Rect2(0, 0, 64, 64), Rect2(64, 0, 64, 64), Rect2(128, 0, 64, 64), Rect2(192, 0, 64, 64), Rect2(255, 0, 64, 64)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PointLight2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.7, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 8), Vector2(-8, -4), Vector2(12, -16), Vector2(0, -24)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PointLight2D2:energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [2.0, 0.0, 5.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5dap0"]
+_data = {
+&"RESET": SubResource("Animation_idx74"),
+&"idle": SubResource("Animation_6g78y")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j7rq2"]
+radius = 16.0
+
+[sub_resource type="Curve" id="Curve_5dap0"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5365721, 0.9921875), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_iewko"]
+curve = SubResource("Curve_5dap0")
+
+[sub_resource type="Curve" id="Curve_5s5f7"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4317686, 1), 0.0, 0.0, 0, 0, Vector2(0.6937773, 0.5279018), 0.0, 0.0, 0, 0, Vector2(0.8902838, 0.46540183), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_5dap0"]
+curve = SubResource("Curve_5s5f7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cq25n"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 8.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angular_velocity_min = -720.0
+angular_velocity_max = 719.99994
+radial_velocity_min = 359.99997
+radial_velocity_max = 599.99994
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 59.999996
+radial_accel_max = 140.0
+tangential_accel_min = -90.0
+tangential_accel_max = 89.99999
+scale_min = 10.0
+scale_max = 14.0
+scale_curve = SubResource("CurveTexture_5dap0")
+color = Color(1, 0, 0.21782207, 1)
+alpha_curve = SubResource("CurveTexture_iewko")
+hue_variation_min = -0.11000002
+hue_variation_max = 0.089999974
+
+[sub_resource type="Gradient" id="Gradient_bqlaw"]
+offsets = PackedFloat32Array(0, 0.6070717)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_j7rq2"]
+gradient = SubResource("Gradient_bqlaw")
+fill = 1
+fill_from = Vector2(0.51322526, 0.57807165)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t7ts0"]
+radius = 256.0
+
+[sub_resource type="Curve" id="Curve_fstqa"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5365721, 0.9921875), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_bqlaw"]
+curve = SubResource("Curve_fstqa")
+
+[sub_resource type="Curve" id="Curve_lp321"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4317686, 1), 0.0, 0.0, 0, 0, Vector2(0.6937773, 0.5279018), 0.0, 0.0, 0, 0, Vector2(0.8902838, 0.46540183), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_uiuiq"]
+curve = SubResource("Curve_lp321")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_6oxt3"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 8.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angular_velocity_min = -720.0
+angular_velocity_max = 719.99994
+radial_velocity_min = 359.99997
+radial_velocity_max = 599.99994
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 59.999996
+radial_accel_max = 140.0
+tangential_accel_min = -90.0
+tangential_accel_max = 89.99999
+scale_min = 10.0
+scale_max = 14.0
+scale_curve = SubResource("CurveTexture_uiuiq")
+color = Color(1, 0, 0.21782207, 1)
+alpha_curve = SubResource("CurveTexture_bqlaw")
+hue_variation_min = -0.11000002
+hue_variation_max = 0.089999974
+
+[sub_resource type="Curve" id="Curve_bqlaw"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.77237993, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_0aug8"]
+curve = SubResource("Curve_bqlaw")
+
+[sub_resource type="Curve" id="Curve_uiuiq"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5322053, -0.14062488), 0.0, 0.0, 0, 0, Vector2(0.99999, -1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_x8j2w"]
+curve = SubResource("Curve_uiuiq")
+
+[sub_resource type="Curve" id="Curve_6oxt3"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.80731446, 0.69754463), -3.3562999, -3.3562999, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_t7ts0"]
+curve = SubResource("Curve_6oxt3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_h1qnu"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 28.24
+gravity = Vector3(0, -20, 0)
+scale_min = 2.0
+scale_max = 6.0
+scale_curve = SubResource("CurveTexture_t7ts0")
+alpha_curve = SubResource("CurveTexture_0aug8")
+hue_variation_min = -1.0
+hue_variation_max = 0.99999994
+hue_variation_curve = SubResource("CurveTexture_x8j2w")
+
+[node name="enemy_2" type="CharacterBody2D" unique_id=952183743 node_paths=PackedStringArray("_enemy_movement") groups=["enemy"]]
+scale = Vector2(2, 2)
+script = ExtResource("1_4ditt")
+_enemy_movement = NodePath("enemy_movement")
+health = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1468327509]
+texture = SubResource("CanvasTexture_mcgxs")
+offset = Vector2(0, -8)
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1520875844]
+libraries/ = SubResource("AnimationLibrary_5dap0")
+autoplay = &"idle"
+
+[node name="enemy_movement" type="Node2D" parent="." unique_id=690845485 node_paths=PackedStringArray("_enemy", "animation_player", "sprite")]
+script = ExtResource("4_bqlaw")
+speed = 120
+distance = 480
+_enemy = NodePath("..")
+animation_player = NodePath("../AnimationPlayer")
+sprite = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=820193767]
+visible = false
+shape = SubResource("CircleShape2D_j7rq2")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=334233618]
+visible = false
+emitting = false
+amount = 12
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.8
+fixed_fps = 8
+process_material = SubResource("ParticleProcessMaterial_cq25n")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=732736091]
+position = Vector2(0, 8)
+rotation = 1.5707964
+energy = 32.1
+texture = SubResource("GradientTexture2D_j7rq2")
+
+[node name="enemy_2_special" type="Area2D" parent="." unique_id=780062973]
+script = ExtResource("5_fstqa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="enemy_2_special" unique_id=1192641387]
+shape = SubResource("CircleShape2D_t7ts0")
+debug_color = Color(0, 0.15574767, 0.70196074, 0.41960785)
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=1865381520]
+scale = Vector2(10.125, 10)
+energy = 2.0
+texture = ExtResource("6_fstqa")
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=1758689601]
+emitting = false
+amount = 12
+lifetime = 0.8
+one_shot = true
+explosiveness = 0.8
+fixed_fps = 8
+process_material = SubResource("ParticleProcessMaterial_6oxt3")
+
+[node name="GPUParticles2D3" type="GPUParticles2D" parent="." unique_id=544206437]
+emitting = false
+amount = 24
+lifetime = 3.0
+speed_scale = 5.0
+fixed_fps = 4
+process_material = SubResource("ParticleProcessMaterial_h1qnu")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=921536345]
+rect = Rect2(-320, -320, 640, 640)

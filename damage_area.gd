@@ -14,7 +14,6 @@ func _ready() -> void:
 		source.queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
-	print(body)
 	if body.is_in_group("player"):
 		if enemy_only == true:
 			return
@@ -32,7 +31,6 @@ func damage_player(body : player,amount:int):
 
 func damage_enemy(body : enemy,amount:int):
 	body.damage(damage_amount)
-	print("enemy_damage",damage_amount)
 	if source != null:
 		hit_anim()
 

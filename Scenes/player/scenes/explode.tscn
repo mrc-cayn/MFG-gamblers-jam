@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://hfalaa4ybfl5"]
 
 [ext_resource type="Texture2D" uid="uid://c7r0j1xyal51e" path="res://Scenes/player/sprites/explode.png" id="1_uhpm6"]
-[ext_resource type="Script" uid="uid://bmtxe04b3oway" path="res://damage_area.gd" id="2_mecmq"]
+[ext_resource type="PackedScene" uid="uid://d2k1b10h3da5e" path="res://Scenes/template/scenes/damage_area.tscn" id="2_uhpm6"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ytbjx"]
 atlas = ExtResource("1_uhpm6")
@@ -22,10 +22,6 @@ region = Rect2(1920, 0, 640, 640)
 [sub_resource type="AtlasTexture" id="AtlasTexture_7py26"]
 atlas = ExtResource("1_uhpm6")
 region = Rect2(2560, 0, 640, 640)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rjpm3"]
-atlas = ExtResource("1_uhpm6")
-region = Rect2(3200, 0, 640, 640)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j7rq2"]
 animations = [{
@@ -50,16 +46,11 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_7py26")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rjpm3")
 }],
 "loop": 0,
 "name": &"default",
-"speed": 14.0
+"speed": 18.0
 }]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_uhpm6"]
 
 [sub_resource type="Animation" id="Animation_uhpm6"]
 length = 0.001
@@ -86,10 +77,10 @@ tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.45, 0.5),
-"transitions": PackedFloat32Array(1, 1, 1),
+"times": PackedFloat32Array(0, 0.26666668, 0.33333334, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+"values": [Color(1, 1, 1, 0.5882353), Color(1, 1, 1, 0.5882353), Color(1, 0, 0, 1), Color(1, 1, 1, 0)]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -117,7 +108,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("damage_area/CollisionShape2D:shape:radius")
+tracks/0/path = NodePath("damage_area2/CollisionShape2D:shape:radius")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -133,7 +124,7 @@ length = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("damage_area/CollisionShape2D:shape:radius")
+tracks/0/path = NodePath("damage_area2/CollisionShape2D:shape:radius")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -149,25 +140,74 @@ _data = {
 &"new": SubResource("Animation_ytbjx")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_uhpm6"]
+
+[sub_resource type="Curve" id="Curve_uhpm6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7418122, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_5wkcb"]
+curve = SubResource("Curve_uhpm6")
+
+[sub_resource type="Curve" id="Curve_ytbjx"]
+_data = [Vector2(0, 1), 0.0, -2.96237, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_mecmq"]
+curve = SubResource("Curve_ytbjx")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mecmq"]
+particle_flag_disable_z = true
+emission_shape = 6
+emission_ring_axis = Vector3(0, 0, 1)
+emission_ring_height = 1.0
+emission_ring_radius = 8.0
+emission_ring_inner_radius = 0.0
+emission_ring_cone_angle = 90.0
+angular_velocity_min = -720.0
+angular_velocity_max = 719.99994
+radial_velocity_min = 599.99994
+radial_velocity_max = 839.99994
+radial_velocity_curve = SubResource("CurveTexture_mecmq")
+gravity = Vector3(0, 0, 0)
+radial_accel_min = 59.999996
+radial_accel_max = 140.0
+tangential_accel_min = -90.0
+tangential_accel_max = 89.99999
+scale_min = 12.0
+scale_max = 36.0
+color = Color(0.7921875, 0, 0.17081527, 1)
+alpha_curve = SubResource("CurveTexture_5wkcb")
+hue_variation_min = -0.11000002
+hue_variation_max = 0.089999974
+
 [node name="explode" type="AnimatedSprite2D" unique_id=1622266326]
 sprite_frames = SubResource("SpriteFrames_j7rq2")
 autoplay = "default"
-frame = 7
+frame = 6
 frame_progress = 1.0
-
-[node name="damage_area" type="Area2D" parent="." unique_id=750789648]
-script = ExtResource("2_mecmq")
-damage_amount = 10
-enemy_only = true
-metadata/_custom_type_script = "uid://bmtxe04b3oway"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="damage_area" unique_id=1007704416]
-shape = SubResource("CircleShape2D_uhpm6")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=682579165]
 libraries/ = SubResource("AnimationLibrary_x1qpl")
 autoplay = &"new"
+speed_scale = 0.25
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=1135245881]
 libraries/ = SubResource("AnimationLibrary_yhb4l")
 autoplay = &"new"
+
+[node name="damage_area2" parent="." unique_id=913816538 instance=ExtResource("2_uhpm6")]
+damage_amount = 20
+enemy_only = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damage_area2" unique_id=1007704416]
+shape = SubResource("CircleShape2D_uhpm6")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=447888079]
+emitting = false
+amount = 35
+lifetime = 4.0
+one_shot = true
+explosiveness = 0.8
+fixed_fps = 8
+process_material = SubResource("ParticleProcessMaterial_mecmq")

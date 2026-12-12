@@ -34,5 +34,5 @@ func _on_damage_area_body_entered(body: Node2D) -> void:
 	tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	tween.set_trans(Tween.TRANS_EXPO)
 	tween.tween_property(_enemy,"global_position",
-	_enemy.global_position + dir*knockback + velocity,0.5)
+	(_enemy.global_position + dir + velocity)*knockback,0.5)
 	pass # Replace with function body.

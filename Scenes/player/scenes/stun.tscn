@@ -139,10 +139,12 @@ animations = [{
 radius = 320.0
 
 [node name="stun" type="Area2D" unique_id=254339264]
+modulate = Color(1, 1, 1, 0.78431374)
 script = ExtResource("1_qymhy")
 
 [node name="damage_area" type="Area2D" parent="." unique_id=2038431530]
 script = ExtResource("1_s67vm")
+damage_amount = 2
 enemy_only = true
 metadata/_custom_type_script = "uid://bmtxe04b3oway"
 

@@ -32,14 +32,15 @@ func stun():
 		#while get_tree().create_timer(stun_time).time_left != 0 and\
 		#_enemy != null:
 			#_enemy.velocity = Vector2.ZERO
-		print(_enemy)
 		_enemy._enemy_movement.t_speed /= 100
-		_enemy._enemy_attack.t_attack_cooldown /= 100
+		if _enemy._enemy_attack != null:
+			_enemy._enemy_attack.t_attack_cooldown /= 100
 		await get_tree().create_timer(stun_time).timeout
 		if _enemy == null:
 			continue
 		_enemy._enemy_movement.t_speed *= 10
-		_enemy._enemy_attack.t_attack_cooldown *= 100
+		if _enemy._enemy_attack != null:
+			_enemy._enemy_attack.t_attack_cooldown *= 100
 	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

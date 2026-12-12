@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dg57y76jx6yvt" path="res://extra/Debug_sprites/256.png" id="10_m2eqd"]
 [ext_resource type="Texture2D" uid="uid://ke1qex2u04ve" path="res://Scenes/player/sprites/Heart.png" id="10_mabkw"]
 [ext_resource type="Texture2D" uid="uid://djklbg1xyyaqi" path="res://extra/Debug_sprites/64.png" id="10_p7yk0"]
-[ext_resource type="Script" uid="uid://bmtxe04b3oway" path="res://damage_area.gd" id="16_37ees"]
+[ext_resource type="PackedScene" uid="uid://d2k1b10h3da5e" path="res://Scenes/template/scenes/damage_area.tscn" id="16_vu1k5"]
 [ext_resource type="PackedScene" uid="uid://c0puku1yaguje" path="res://Scenes/spawner/spawner.tscn" id="17_vu1k5"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_sljom"]
@@ -27,7 +27,7 @@ size = Vector2(48, 48)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wkilu"]
 shader = ExtResource("4_rwy5v")
-shader_parameter/Line_Smoothness = 0.045
+shader_parameter/Line_Smoothness = 0.10000000149012
 shader_parameter/Line_Width = 0.400000019
 shader_parameter/Brightness = 3.0
 shader_parameter/Rotation_deg = 30.0
@@ -36,7 +36,7 @@ shader_parameter/Speed = 1.0
 shader_parameter/Position = 0.0
 shader_parameter/Position_Min = 0.25
 shader_parameter/Position_Max = 0.5
-shader_parameter/Alpha = 0.42800002033
+shader_parameter/Alpha = 0.90000004275
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_m2eqd"]
 diffuse_texture = ExtResource("4_wkilu")
@@ -137,7 +137,7 @@ _data = {
 
 [node name="player" type="CharacterBody2D" unique_id=561864263 groups=["player"]]
 script = ExtResource("1_o5yj7")
-knockback = 0.8
+knockback = 0.5
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=274867221]
 texture = SubResource("CanvasTexture_sljom")
@@ -226,11 +226,9 @@ rotation_smoothing_speed = 0.1
 libraries/ = SubResource("AnimationLibrary_se842")
 speed_scale = 8.0
 
-[node name="damage_area" type="Area2D" parent="." unique_id=486683266]
-script = ExtResource("16_37ees")
+[node name="damage_area" parent="." unique_id=913816538 instance=ExtResource("16_vu1k5")]
 damage_amount = 3
 enemy_only = true
-metadata/_custom_type_script = "uid://bmtxe04b3oway"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="damage_area" unique_id=1511632650]
 shape = SubResource("RectangleShape2D_vu1k5")
@@ -238,8 +236,8 @@ shape = SubResource("RectangleShape2D_vu1k5")
 [node name="Node2D" type="Node2D" parent="." unique_id=1749566710]
 
 [node name="spawner" parent="Node2D" unique_id=79159721 instance=ExtResource("17_vu1k5")]
-position = Vector2(0, -1088)
-rotation = -2.3707533
+position = Vector2(0, -1144)
+rotation = -3.1415927
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D" unique_id=279695717]
 libraries/ = SubResource("AnimationLibrary_0kgpi")

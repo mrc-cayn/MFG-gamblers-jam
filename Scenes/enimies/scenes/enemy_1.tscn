@@ -6,6 +6,41 @@
 [ext_resource type="Script" uid="uid://3f72qfbfw3jv" path="res://Scenes/enimies/scenes/enemy_movement.gd" id="4_6g78y"]
 [ext_resource type="Script" uid="uid://bel0rmu0e4lbr" path="res://Scenes/enimies/scenes/enemy_attack_1.gd" id="5_5dap0"]
 
+[sub_resource type="Curve" id="Curve_w868m"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.77237993, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_5s5f7"]
+curve = SubResource("Curve_w868m")
+
+[sub_resource type="Curve" id="Curve_cq25n"]
+_limits = [-1.0, 1.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5322053, -0.14062488), 0.0, 0.0, 0, 0, Vector2(0.99999, -1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_7h47g"]
+curve = SubResource("Curve_cq25n")
+
+[sub_resource type="Curve" id="Curve_tuqdt"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.80731446, 0.69754463), -3.3562999, -3.3562999, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_7lsqg"]
+curve = SubResource("Curve_tuqdt")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_j7rq2"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 28.24
+gravity = Vector3(0, -20, 0)
+scale_min = 2.0
+scale_max = 6.0
+scale_curve = SubResource("CurveTexture_7lsqg")
+alpha_curve = SubResource("CurveTexture_5s5f7")
+hue_variation_min = -1.0
+hue_variation_max = 0.99999994
+hue_variation_curve = SubResource("CurveTexture_7h47g")
+
 [sub_resource type="CanvasTexture" id="CanvasTexture_j7rq2"]
 diffuse_texture = ExtResource("2_6g78y")
 normal_texture = ExtResource("3_5dap0")
@@ -54,14 +89,14 @@ radius = 16.0
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5365721, 0.9921875), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_iewko"]
+[sub_resource type="CurveTexture" id="CurveTexture_5dap0"]
 curve = SubResource("Curve_5dap0")
 
 [sub_resource type="Curve" id="Curve_5s5f7"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.4317686, 1), 0.0, 0.0, 0, 0, Vector2(0.6937773, 0.5279018), 0.0, 0.0, 0, 0, Vector2(0.8902838, 0.46540183), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 5
 
-[sub_resource type="CurveTexture" id="CurveTexture_5dap0"]
+[sub_resource type="CurveTexture" id="CurveTexture_iewko"]
 curve = SubResource("Curve_5s5f7")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cq25n"]
@@ -83,9 +118,9 @@ tangential_accel_min = -90.0
 tangential_accel_max = 89.99999
 scale_min = 10.0
 scale_max = 14.0
-scale_curve = SubResource("CurveTexture_5dap0")
+scale_curve = SubResource("CurveTexture_iewko")
 color = Color(1, 0, 0.21782207, 1)
-alpha_curve = SubResource("CurveTexture_iewko")
+alpha_curve = SubResource("CurveTexture_5dap0")
 hue_variation_min = -0.11000002
 hue_variation_max = 0.089999974
 
@@ -94,6 +129,15 @@ scale = Vector2(2, 2)
 script = ExtResource("1_idx74")
 _enemy_movement = NodePath("enemy_movement")
 _enemy_attack = NodePath("enemy_attack_1")
+health = 5
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="." unique_id=1094851827]
+emitting = false
+amount = 24
+lifetime = 3.0
+speed_scale = 5.0
+fixed_fps = 4
+process_material = SubResource("ParticleProcessMaterial_j7rq2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1468327509]
 texture = SubResource("CanvasTexture_j7rq2")
@@ -119,11 +163,8 @@ distance = 512
 _enemy = NodePath("..")
 animation_player = NodePath("../AnimationPlayer")
 sprite = NodePath("../Sprite2D")
-attack_cooldown = 3.0
-t_attack_cooldown = null
-attack_time = null
-bullet_speed = null
-t_bullet_speed = null
+attack_cooldown = 8.0
+attack_time = 1.0
 
 [node name="attack_timer" type="Timer" parent="enemy_attack_1" unique_id=213850588]
 one_shot = true
@@ -140,5 +181,8 @@ one_shot = true
 explosiveness = 0.8
 fixed_fps = 8
 process_material = SubResource("ParticleProcessMaterial_cq25n")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=1731364022]
+rect = Rect2(-320, -320, 640, 640)
 
 [connection signal="timeout" from="enemy_attack_1/attack_timer" to="enemy_attack_1" method="_on_attack_timer_timeout"]

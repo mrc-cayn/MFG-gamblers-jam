@@ -9,12 +9,12 @@ class_name player_abilities
 @onready var ability_tracker: ability_tracker= $"../ability tracker"
 
 
-@export var speed:= ["speed",2,3,10]
-@export var mult_multiplier := ["mult_multiplier",-3,3,6]
-@export var armour := ["armour",3,true,10]
-@export var attract := ["attract",-4,2,10]
+@export var speed:= ["speed",2,3,15]
+@export var mult_multiplier := ["mult_multiplier",-3,2,6]
+@export var armour := ["armour",3,true,7]
+@export var attract := ["attract",-3,2,8]
 @export var stun := ["stun",2,1]
-@export var explode := ["explode",4,1]
+@export var explode := ["explode",5,1]
 @export var stun_scene := preload("res://Scenes/player/scenes/stun.tscn")
 @export var explode_scene := preload("res://Scenes/player/scenes/explode.tscn")
 
@@ -49,7 +49,7 @@ multiplier:float = 1,time:float = 0.0 ,target:player = _player,type2:String ="")
 		ability_tracker.show_ability(type,time)
 	
 	if type == "attract":
-		G.enemy_speed_multiplier = multiplier
+		G.enemy_speed_multiplier = multiplier 
 		ability_tracker.show_ability(type,time)
 		await get_tree().create_timer(time).timeout
 		G.enemy_speed_multiplier = 1
@@ -81,6 +81,8 @@ _multiplier = 1,_time:float = 0.0 ,_target:player = _player):
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("ui_page_up"):
+		G.mult += 1
 	if Input.is_action_just_pressed("e"):
 		apply_ability.callv(speed)
 	if Input.is_action_just_pressed("q"):
@@ -93,4 +95,26 @@ func _process(delta: float) -> void:
 		apply_ability.callv(stun)
 	if Input.is_action_just_pressed("2"):
 		apply_ability.callv(explode)
+	if Input.is_action_just_pressed("ultimate"):
+		if G.mult < 11:
+			print("non_allowed")
+			return
+		G.mult -= 11
+		G.enemy_speed_multiplier = 0.5
+		set_player_value("speed",10,10)
+		set_player_value("knockback",10,10)
+		set_player_value("invincibility",true,10)
+		for x in range(20):
+			
+			set_player_value("speed",10,10)
+			await get_tree().create_timer(0.1).timeout
+			var stun_object:aoe_attack = stun_scene.instantiate()
+			get_parent().add_sibling(stun_object)
+			stun_object.global_position = _player.global_position
+			await get_tree().create_timer(0.4).timeout
+			var explode_object = explode_scene.instantiate()
+			get_parent().add_sibling(explode_object)
+			explode_object.global_position = _player.global_position
+		G.enemy_speed_multiplier = 1
+		pass
 	pass

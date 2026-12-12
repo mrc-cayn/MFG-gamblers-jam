@@ -34,7 +34,7 @@ func move(_dir):
 func get_mouse_dir() -> Vector2:
 	var pos = _player.get_global_mouse_position()
 	var distance := pos.distance_to(_player.global_position)
-	if distance <= 100 :
+	if distance <= 64 :
 		return Vector2(0,0)
 	var _dir : Vector2 = _player.global_position.direction_to(pos).normalized()
 	return _dir
