@@ -1,4 +1,5 @@
 extends Node
+
 @onready var animation_player: AnimationPlayer = %AnimationPlayer
 
 var current_scene_path : String

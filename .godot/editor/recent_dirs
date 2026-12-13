@@ -1,3 +1,4 @@
+res://
 res://Scenes/
 res://Resources/Shaders/
 res://Scenes/enimies/scenes/
@@ -5,7 +6,6 @@ res://Resources/themes/
 res://Scenes/player/scenes/
 res://Scenes/player/sprites/
 res://Scenes/spawner/
-res://
 res://Scenes/template/scenes/
 res://assets/sprites/
 res://managers/Audio/

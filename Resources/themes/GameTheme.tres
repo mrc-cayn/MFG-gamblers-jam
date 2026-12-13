@@ -1,10 +1,20 @@
 [gd_resource type="Theme" format=3 uid="uid://0r0bfmjm70pu"]
 
+[ext_resource type="Texture2D" uid="uid://bs46k11joo5bp" path="res://Scenes/player/sprites/barrier.png" id="1_6lis7"]
+[ext_resource type="Texture2D" uid="uid://du42plsfph4fp" path="res://Scenes/enimies/sprites/bullet.png" id="2_5pr2b"]
 [ext_resource type="FontFile" uid="uid://dr2xra1lw8enu" path="res://Resources/Fonts/OSPixelSans.ttf" id="2_bji8i"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bpi0q"]
+texture = ExtResource("1_6lis7")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vmyb1"]
+texture = ExtResource("2_5pr2b")
 
 [resource]
 default_font = ExtResource("2_bji8i")
 default_font_size = 32
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_bpi0q")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_vmyb1")
 RichTextLabel/colors/default_color = Color(0.9413647, 0.9413647, 0.94136465, 1)
 RichTextLabel/colors/font_shadow_color = Color(0, 0, 0, 0.50980395)
 RichTextLabel/constants/shadow_offset_x = 1

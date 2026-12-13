@@ -1,7 +1,215 @@
 [gd_scene format=3 uid="uid://c3260qhbd047r"]
 
+[ext_resource type="Theme" uid="uid://0r0bfmjm70pu" path="res://Resources/themes/GameTheme.tres" id="1_e8hy2"]
+[ext_resource type="Script" uid="uid://ctkqwbenfjnmy" path="res://Scenes/Menu's/Main_menu/main_menu.gd" id="1_g4g8o"]
+[ext_resource type="Texture2D" uid="uid://bsyicn1xo5gjf" path="res://Scenes/player/sprites/d.png" id="2_g4g8o"]
+[ext_resource type="Texture2D" uid="uid://cqm81dfv0qf01" path="res://Scenes/player/sprites/Sprite-0003.png" id="3_ycs4l"]
+[ext_resource type="Script" uid="uid://cij1iitmkao1k" path="res://Scenes/pause_menu.gd" id="4_7dqdx"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cxryh"]
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.81, 0.567, 0.567, 1)
+
 [node name="MainMenu" type="Node2D" unique_id=1335721075]
+script = ExtResource("1_g4g8o")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=966901388]
+offset_left = 88.0
+offset_top = 298.0
+offset_right = 408.0
+offset_bottom = 362.0
+theme = ExtResource("1_e8hy2")
+texture_normal = ExtResource("2_g4g8o")
+texture_hover = ExtResource("3_ycs4l")
+
+[node name="title2" type="Label" parent="TextureButton" unique_id=1617816893]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 16.0
+offset_right = 293.0
+offset_bottom = 50.375
+theme = ExtResource("1_e8hy2")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 256
+theme_override_font_sizes/font_size = 75
+text = "Play"
+
+[node name="TextureButton2" type="TextureButton" parent="." unique_id=1894591642]
+offset_left = 88.0
+offset_top = 402.0
+offset_right = 408.0
+offset_bottom = 466.0
+theme = ExtResource("1_e8hy2")
+texture_normal = ExtResource("2_g4g8o")
+texture_hover = ExtResource("3_ycs4l")
+
+[node name="title2" type="Label" parent="TextureButton2" unique_id=122207599]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 15.9999695
+offset_right = 244.0
+offset_bottom = 60.99997
+theme = ExtResource("1_e8hy2")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 256
+theme_override_font_sizes/font_size = 70
+text = "How to play"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1503495370]
+offset_left = 16.0
+offset_top = 24.0
+offset_right = 856.0
+offset_bottom = 184.0
+theme = ExtResource("1_e8hy2")
+theme_override_font_sizes/normal_font_size = 256
+bbcode_enabled = true
+text = "[wave]Tanked to 11"
+fit_content = true
+
+[node name="Pause_menu" type="PopupPanel" parent="." unique_id=1662734886]
+transparent_bg = false
+oversampling_override = 1.0
+title = "Paused"
+position = Vector2i(796, 0)
+size = Vector2i(394, 640)
+visible = true
+wrap_controls = false
+transient_to_focused = true
+always_on_top = true
+transparent = false
+theme_override_styles/panel = SubResource("StyleBoxTexture_cxryh")
+script = ExtResource("4_7dqdx")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Pause_menu" unique_id=735535466]
+volume_db = 12.0
+bus = &"SFX"
+
+[node name="Control" type="Control" parent="Pause_menu" unique_id=126472246]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 0.65000004
+offset_right = 394.0
+offset_bottom = 640.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 4
+
+[node name="Master" type="HSlider" parent="Pause_menu/Control" unique_id=312029282]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = 200.0
+offset_right = -32.0
+offset_bottom = -371.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 1
+theme = ExtResource("1_e8hy2")
+max_value = 3.0
+step = 0.02
+value = 1.0
+ticks_position = 3
+
+[node name="Label2" type="Label" parent="Pause_menu/Control/Master" unique_id=2031012996]
+layout_mode = 0
+offset_left = 152.0
+offset_top = -40.0
+offset_right = 484.0
+offset_bottom = 95.0
+theme = ExtResource("1_e8hy2")
+theme_override_font_sizes/font_size = 72
+text = "Volume"
+
+[node name="music" type="HSlider" parent="Pause_menu/Control" unique_id=994255892]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = 325.0
+offset_right = -32.0
+offset_bottom = -249.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 1
+theme = ExtResource("1_e8hy2")
+max_value = 3.0
+step = 0.02
+value = 1.0
+ticks_position = 3
+
+[node name="Label" type="Label" parent="Pause_menu/Control/music" unique_id=113369349]
+layout_mode = 0
+offset_left = 152.0
+offset_top = -51.0
+offset_right = 423.0
+offset_bottom = 84.0
+theme = ExtResource("1_e8hy2")
+theme_override_font_sizes/font_size = 72
+text = "music"
+
+[node name="SFX" type="HSlider" parent="Pause_menu/Control" unique_id=886704964]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = 463.0
+offset_right = -32.0
+offset_bottom = -142.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 1
+theme = ExtResource("1_e8hy2")
+max_value = 3.0
+step = 0.02
+value = 1.0
+ticks_position = 3
+
+[node name="Label2" type="Label" parent="Pause_menu/Control/SFX" unique_id=1245291635]
+layout_mode = 0
+offset_left = 191.0
+offset_top = -58.0
+offset_right = 462.0
+offset_bottom = 77.0
+scale = Vector2(0.87788665, 0.87788665)
+theme = ExtResource("1_e8hy2")
+theme_override_font_sizes/font_size = 72
+text = "SFX"
+
+[node name="Node2D" type="Node2D" parent="." unique_id=68676690]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Node2D" unique_id=555649329]
+offset_left = 48.0
+offset_top = 552.0
+offset_right = 288.0
+offset_bottom = 748.0
+scale = Vector2(0.6580132, 0.6580132)
+theme = ExtResource("1_e8hy2")
+bbcode_enabled = true
+text = "[font_size=22][table=3]
+[cell bg=#1d2b5380 border=#29adff66 padding=12,6,12,6][center][b][color=#ffffff]KEY[/color][/b][/center][/cell][cell bg=#1d2b5380 border=#29adff66 padding=16,6,20,6][b][color=#ffffff]ABILITY[/color][/b][/cell][cell bg=#1d2b5380 border=#29adff66 padding=12,6,12,6][right][b][color=#ffffff]COST[/color][/b][/right][/cell]
+[cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]E[rb][/color][/b][/center][/cell][cell bg=#00000059 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Temp Speed Up[/color][/cell][cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-2 mult[/color][/b][/right][/cell]
+[cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]Q[rb][/color][/b][/center][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Slow Gain[/color][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][right][b][color=#29adff]+3 mult[/color][/b][/right][/cell]
+[cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]1[rb][/color][/b][/center][/cell][cell bg=#00000059 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Stun[/color][/cell][cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-1 mult[/color][/b][/right][/cell]
+[cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]2[rb][/color][/b][/center][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Explode[/color][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-3 mult[/color][/b][/right][/cell]
+[cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]3[rb][/color][/b][/center][/cell][cell bg=#00000059 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Armor[/color][/cell][cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-2 mult[/color][/b][/right][/cell]
+[cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]4[rb][/color][/b][/center][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Attract[/color][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][right][b][color=#29adff]+4 mult[/color][/b][/right][/cell]
+[cell bg=#00000073 border=#ff004d99 padding=12,6,12,6][center][b][color=#ff004d][lb]U[rb][/color][/b][/center][/cell][cell bg=#00000073 border=#ff004d99 padding=16,6,20,6][b][color=#ffffff]Ultimate[/color][/b][/cell][cell bg=#00000073 border=#ff004d99 padding=12,6,12,6][right][b][color=#ff004d]-11 mult[/color][/b][/right][/cell]
+[/table][/font_size]"
+fit_content = true
+autowrap_mode = 1
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Node2D" unique_id=753799132]
 offset_right = 40.0
 offset_bottom = 40.0
+
+[connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
+[connection signal="button_up" from="TextureButton2" to="." method="_on_texture_button_2_button_up"]
+[connection signal="value_changed" from="Pause_menu/Control/Master" to="Pause_menu" method="_on_master_value_changed"]
+[connection signal="value_changed" from="Pause_menu/Control/music" to="Pause_menu" method="_on_music_value_changed"]
+[connection signal="drag_ended" from="Pause_menu/Control/SFX" to="Pause_menu" method="_on_sfx_drag_ended"]
+[connection signal="value_changed" from="Pause_menu/Control/SFX" to="Pause_menu" method="_on_sfx_value_changed"]

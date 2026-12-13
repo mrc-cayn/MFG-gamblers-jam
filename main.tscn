@@ -7,14 +7,14 @@
 [ext_resource type="PackedScene" uid="uid://085ymuc2tiq7" path="res://Scenes/enimies/scenes/enemy_1.tscn" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://db30yg65eegbs" path="res://Scenes/template/scenes/bullet.tscn" id="6_7mycd"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7mycd"]
 texture = ExtResource("3_h2yge")
 texture_region_size = Vector2i(160, 160)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_0xm2m"]
 tile_size = Vector2i(160, 160)
-sources/0 = SubResource("TileSetAtlasSource_1bvp3")
+sources/0 = SubResource("TileSetAtlasSource_7mycd")
 
 [node name="main" type="Node2D" unique_id=2046982676]
 script = ExtResource("1_ig7tw")

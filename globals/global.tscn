@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://dr2xra1lw8enu" path="res://Resources/Fonts/OSPixelSans.ttf" id="4_njoy1"]
 [ext_resource type="Script" uid="uid://v6g0dfjm3lyv" path="res://globals/health.gd" id="6_njoy1"]
 [ext_resource type="Shader" uid="uid://dbvy7wagn6b8" path="res://globals/wave.gdshader" id="7_njoy1"]
+[ext_resource type="PackedScene" uid="uid://b6cm4y4aw1ela" path="res://Scenes/pause_menu.tscn" id="8_gopdk"]
 
 [sub_resource type="Gradient" id="Gradient_njoy1"]
 colors = PackedColorArray(0.16078432, 0.6784314, 1, 1, 1, 0, 0.3019608, 1)
@@ -153,6 +154,9 @@ adjustment_saturation = 1.2
 
 [node name="Global" type="Node" unique_id=1212596302]
 script = ExtResource("1_mqaw6")
+mult_cooldown = null
+health = null
+enemy_speed_multiplier = null
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=160111912]
 
@@ -220,11 +224,69 @@ value = 11.0
 texture_under = ExtResource("4_ltp0y")
 texture_progress = SubResource("GradientTexture2D_gopdk")
 
+[node name="time_left" type="Node2D" parent="UI" unique_id=1671066556]
+position = Vector2(384, 624)
+
+[node name="Exp" type="RichTextLabel" parent="UI/time_left" unique_id=268229628]
+anchors_preset = -1
+anchor_left = -0.14814815
+anchor_top = -0.041666668
+anchor_right = -0.14814815
+anchor_bottom = -0.041666668
+offset_left = -16.0
+offset_top = 16.0
+offset_right = 208.0
+offset_bottom = 76.0
+theme = ExtResource("3_ltp0y")
+theme_override_fonts/normal_font = ExtResource("4_njoy1")
+theme_override_font_sizes/normal_font_size = 48
+text = "time left:"
+fit_content = true
+scroll_active = false
+
+[node name="Expbar" type="TextureProgressBar" parent="UI/time_left" unique_id=2118974804]
+material = SubResource("ShaderMaterial_gopdk")
+offset_left = 72.0
+offset_top = 16.0
+offset_right = 312.0
+offset_bottom = 40.0
+max_value = 11.0
+value = 11.0
+texture_under = ExtResource("4_ltp0y")
+texture_progress = SubResource("GradientTexture2D_gopdk")
+
+[node name="Timer" type="Timer" parent="UI/time_left" unique_id=1471091115]
+wait_time = 60.0
+autostart = true
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI" unique_id=1198542729]
 libraries/ = SubResource("AnimationLibrary_xgijr")
 autoplay = &"bar_loop"
 
+[node name="RichTextLabel" type="RichTextLabel" parent="UI" unique_id=597078105]
+offset_top = 520.0
+offset_right = 240.0
+offset_bottom = 716.0
+theme = ExtResource("3_ltp0y")
+bbcode_enabled = true
+text = "[font_size=22][table=3]
+[cell bg=#1d2b5380 border=#29adff66 padding=12,6,12,6][center][b][color=#ffffff]KEY[/color][/b][/center][/cell][cell bg=#1d2b5380 border=#29adff66 padding=16,6,20,6][b][color=#ffffff]ABILITY[/color][/b][/cell][cell bg=#1d2b5380 border=#29adff66 padding=12,6,12,6][right][b][color=#ffffff]COST[/color][/b][/right][/cell]
+[cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]E[rb][/color][/b][/center][/cell][cell bg=#00000059 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Temp Speed Up[/color][/cell][cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-2 mult[/color][/b][/right][/cell]
+[cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]Q[rb][/color][/b][/center][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Slow Gain[/color][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][right][b][color=#29adff]+3 mult[/color][/b][/right][/cell]
+[cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]1[rb][/color][/b][/center][/cell][cell bg=#00000059 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Stun[/color][/cell][cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-1 mult[/color][/b][/right][/cell]
+[cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]2[rb][/color][/b][/center][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Explode[/color][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-3 mult[/color][/b][/right][/cell]
+[cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]3[rb][/color][/b][/center][/cell][cell bg=#00000059 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Armor[/color][/cell][cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-2 mult[/color][/b][/right][/cell]
+[cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]4[rb][/color][/b][/center][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Attract[/color][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][right][b][color=#29adff]+4 mult[/color][/b][/right][/cell]
+[cell bg=#00000073 border=#ff004d99 padding=12,6,12,6][center][b][color=#ff004d][lb]U[rb][/color][/b][/center][/cell][cell bg=#00000073 border=#ff004d99 padding=16,6,20,6][b][color=#ffffff]Ultimate[/color][/b][/cell][cell bg=#00000073 border=#ff004d99 padding=12,6,12,6][right][b][color=#ff004d]-11 mult[/color][/b][/right][/cell]
+[/table][/font_size]"
+fit_content = true
+autowrap_mode = 1
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=737322349]
 environment = SubResource("Environment_njoy1")
 
+[node name="Pause_menu" parent="." unique_id=1662734886 instance=ExtResource("8_gopdk")]
+visible = false
+
 [connection signal="timeout" from="UI/mult/mult_timer" to="UI/mult" method="_on_mult_timer_timeout"]
+[connection signal="timeout" from="UI/time_left/Timer" to="." method="_on_timer_timeout"]

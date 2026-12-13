@@ -156,6 +156,7 @@ script = ExtResource("4_3j77l")
 
 [node name="ability tracker" type="Node2D" parent="." unique_id=1314921428]
 script = ExtResource("5_3j77l")
+fade_time = 0.25
 
 [node name="stun_node" type="Node2D" parent="ability tracker" unique_id=1025403763]
 

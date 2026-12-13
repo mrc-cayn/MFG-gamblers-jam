@@ -1,0 +1,179 @@
+[gd_scene format=3 uid="uid://b6cm4y4aw1ela"]
+
+[ext_resource type="Theme" uid="uid://0r0bfmjm70pu" path="res://Resources/themes/GameTheme.tres" id="2_k0w1u"]
+[ext_resource type="Texture2D" uid="uid://bjgmxjyt0ptld" path="res://assets/sprites/bg_n.png" id="2_vmyb1"]
+[ext_resource type="Script" uid="uid://cij1iitmkao1k" path="res://Scenes/pause_menu.gd" id="3_061g5"]
+[ext_resource type="Texture2D" uid="uid://bsyicn1xo5gjf" path="res://Scenes/player/sprites/d.png" id="3_bpi0q"]
+[ext_resource type="Texture2D" uid="uid://cqm81dfv0qf01" path="res://Scenes/player/sprites/Sprite-0003.png" id="4_vmyb1"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cxryh"]
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+modulate_color = Color(0.81, 0.567, 0.567, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t7ts0"]
+texture = ExtResource("2_vmyb1")
+modulate_color = Color(1, 0, 0.3000002, 0.5882353)
+
+[sub_resource type="Theme" id="Theme_j7rq2"]
+Panel/styles/panel = SubResource("StyleBoxTexture_t7ts0")
+
+[node name="Pause_menu" type="PopupPanel" unique_id=1662734886]
+transparent_bg = false
+oversampling_override = 1.0
+title = "Paused"
+initial_position = 1
+size = Vector2i(512, 640)
+visible = true
+wrap_controls = false
+transient_to_focused = true
+always_on_top = true
+transparent = false
+theme_override_styles/panel = SubResource("StyleBoxTexture_cxryh")
+script = ExtResource("3_061g5")
+
+[node name="Panel" type="Panel" parent="." unique_id=985598660]
+offset_right = 512.0
+offset_bottom = 640.0
+theme = SubResource("Theme_j7rq2")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=735535466]
+volume_db = 12.0
+bus = &"SFX"
+
+[node name="Control" type="Control" parent="." unique_id=126472246]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 0.65000004
+offset_bottom = 223.99997
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 4
+
+[node name="Master" type="HSlider" parent="Control" unique_id=312029282]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 52.0
+offset_bottom = -519.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 1
+theme = ExtResource("2_k0w1u")
+max_value = 3.0
+step = 0.02
+value = 1.0
+ticks_position = 3
+
+[node name="Label2" type="Label" parent="Control/Master" unique_id=2031012996]
+layout_mode = 0
+offset_left = 152.0
+offset_top = -40.0
+offset_right = 484.0
+offset_bottom = 95.0
+theme = ExtResource("2_k0w1u")
+theme_override_font_sizes/font_size = 72
+text = "Volume"
+
+[node name="music" type="HSlider" parent="Control" unique_id=994255892]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 177.0
+offset_bottom = -397.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 1
+theme = ExtResource("2_k0w1u")
+max_value = 3.0
+step = 0.02
+value = 1.0
+ticks_position = 3
+
+[node name="Label" type="Label" parent="Control/music" unique_id=113369349]
+layout_mode = 0
+offset_left = 152.0
+offset_top = -51.0
+offset_right = 423.0
+offset_bottom = 84.0
+theme = ExtResource("2_k0w1u")
+theme_override_font_sizes/font_size = 72
+text = "music"
+
+[node name="SFX" type="HSlider" parent="Control" unique_id=886704964]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 315.0
+offset_bottom = -290.0
+grow_horizontal = 2
+grow_vertical = 2
+layout_direction = 1
+theme = ExtResource("2_k0w1u")
+max_value = 3.0
+step = 0.02
+value = 1.0
+ticks_position = 3
+
+[node name="Label2" type="Label" parent="Control/SFX" unique_id=1245291635]
+layout_mode = 0
+offset_left = 191.0
+offset_top = -58.0
+offset_right = 462.0
+offset_bottom = 77.0
+scale = Vector2(0.87788665, 0.87788665)
+theme = ExtResource("2_k0w1u")
+theme_override_font_sizes/font_size = 72
+text = "SFX"
+
+[node name="TextureButton" type="TextureButton" parent="Control" unique_id=966901388]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 416.0
+offset_right = 220.0
+offset_bottom = 448.0
+theme = ExtResource("2_k0w1u")
+texture_normal = ExtResource("3_bpi0q")
+texture_hover = ExtResource("4_vmyb1")
+
+[node name="title2" type="Label" parent="Control/TextureButton" unique_id=1617816893]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 16.0
+offset_right = 253.0
+offset_bottom = 50.375
+theme = ExtResource("2_k0w1u")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 256
+theme_override_font_sizes/font_size = 75
+text = "Main menu"
+
+[node name="TextureButton2" type="TextureButton" parent="Control" unique_id=1894591642]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 520.0
+offset_right = 376.0
+offset_bottom = 584.0
+theme = ExtResource("2_k0w1u")
+texture_normal = ExtResource("3_bpi0q")
+texture_hover = ExtResource("4_vmyb1")
+
+[node name="title2" type="Label" parent="Control/TextureButton2" unique_id=122207599]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 15.9999695
+offset_right = 225.0
+offset_bottom = 60.99997
+theme = ExtResource("2_k0w1u")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 256
+theme_override_font_sizes/font_size = 80
+text = "Return"
+
+[connection signal="value_changed" from="Control/Master" to="." method="_on_master_value_changed"]
+[connection signal="value_changed" from="Control/music" to="." method="_on_music_value_changed"]
+[connection signal="drag_ended" from="Control/SFX" to="." method="_on_sfx_drag_ended"]
+[connection signal="value_changed" from="Control/SFX" to="." method="_on_sfx_value_changed"]

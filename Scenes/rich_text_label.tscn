@@ -56,7 +56,7 @@ _data = {
 [node name="RichTextLabel" type="RichTextLabel" unique_id=676728706]
 offset_right = 16.0
 offset_bottom = 24.0
-scale = Vector2(10.861869, 10.861869)
+scale = Vector2(8, 8)
 theme = ExtResource("1_raxhf")
 theme_override_colors/default_color = Color(0.9413647, 0.9413647, 0.94136465, 1)
 theme_override_font_sizes/normal_font_size = 32
@@ -69,3 +69,4 @@ script = ExtResource("2_1lfxc")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1311111687]
 libraries/ = SubResource("AnimationLibrary_q2qsm")
+autoplay = &"lol"
