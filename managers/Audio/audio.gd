@@ -15,3 +15,15 @@ func music_fade(audio_player: AudioStreamPlayer,
 	 "volume_db", final_volume_db, fade_time)
 	tween.set_ease(Tween.EASE_OUT)
 	pass
+
+
+func play_sfx(path: String, volume_db: float = 0.0) -> void:
+	var stream := load(path) as AudioStream
+	if not stream:
+		return
+	var _player := AudioStreamPlayer.new()
+	_player.stream = stream
+	_player.volume_db = volume_db
+	add_child(_player)
+	_player.finished.connect(_player.queue_free)
+	_player.play()

@@ -25,9 +25,11 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	if G._player == null:
+		return
 	bullet_speed = t_bullet_speed * G.enemy_speed_multiplier**2
 	attack_cooldown = t_attack_cooldown/(G.enemy_speed_multiplier**2)
-	if global_position.distance_to(G.player.global_position) <= distance and \
+	if global_position.distance_to(G._player.global_position) <= distance and \
 	attack_timer.time_left > 0.0:
 		attack()
 	pass
@@ -37,7 +39,7 @@ func attack():
 	if randf() > 0.1 :
 		return
 	var bullet :RigidBody2D= bullet_scene.instantiate()
-	var dir = _enemy.global_position.direction_to(G.player.global_position).normalized()
+	var dir = _enemy.global_position.direction_to(G._player.global_position).normalized()
 	bullet.position = _enemy.position + 72*dir
 	get_parent().add_sibling(bullet)
 	bullet.linear_velocity += dir*bullet_speed

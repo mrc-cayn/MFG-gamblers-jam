@@ -10,11 +10,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-
-func _on_texture_button_2_button_up() -> void:
-	Scene_manager.change_scene("res://main.tscn")
-	pass # Replace with function body.
-
-
 func _on_texture_button_button_up() -> void:
+	Scene_manager.change_scene("uid://cspyvje8po63w")
 	pass # Replace with function body.

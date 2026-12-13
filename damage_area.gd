@@ -25,12 +25,15 @@ func _on_body_entered(body: Node2D) -> void:
 func damage_player(body : player,amount:int):
 	#print("player_damage",amount)
 	body.damage(damage_amount)
+	G.shake_camera()
+	Audio.play_sfx("res://assets/audio/sfx/hit.wav")
 	if source != null:
 		hit_anim()
 	queue_free()
 
 func damage_enemy(body : enemy,amount:int):
 	body.damage(damage_amount)
+	Audio.play_sfx("res://assets/audio/sfx/hit.wav")
 	if source != null:
 		hit_anim()
 

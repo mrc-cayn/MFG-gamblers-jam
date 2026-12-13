@@ -2,23 +2,178 @@
 
 [ext_resource type="Theme" uid="uid://0r0bfmjm70pu" path="res://Resources/themes/GameTheme.tres" id="1_e8hy2"]
 [ext_resource type="Script" uid="uid://ctkqwbenfjnmy" path="res://Scenes/Menu's/Main_menu/main_menu.gd" id="1_g4g8o"]
+[ext_resource type="Script" uid="uid://c6gcv4bqic08n" path="res://Scenes/player/scenes/ability_tracker.gd" id="2_60vhg"]
 [ext_resource type="Texture2D" uid="uid://bsyicn1xo5gjf" path="res://Scenes/player/sprites/d.png" id="2_g4g8o"]
+[ext_resource type="Shader" uid="uid://c2ukao3gkaunu" path="res://Scenes/player/scenes/shine.gdshader" id="3_82dib"]
 [ext_resource type="Texture2D" uid="uid://cqm81dfv0qf01" path="res://Scenes/player/sprites/Sprite-0003.png" id="3_ycs4l"]
 [ext_resource type="Script" uid="uid://cij1iitmkao1k" path="res://Scenes/pause_menu.gd" id="4_7dqdx"]
+[ext_resource type="Texture2D" uid="uid://bs46k11joo5bp" path="res://Scenes/player/sprites/barrier.png" id="4_sbdko"]
+[ext_resource type="Texture2D" uid="uid://drv2o0ip7nu4g" path="res://Scenes/player/sprites/barrier_n.png" id="5_hndew"]
+[ext_resource type="Texture2D" uid="uid://31c5fx8novxj" path="res://assets/sprites/bg.png" id="6_7dqdx"]
+[ext_resource type="Texture2D" uid="uid://djklbg1xyyaqi" path="res://extra/Debug_sprites/64.png" id="6_s6eqb"]
+[ext_resource type="Texture2D" uid="uid://ke1qex2u04ve" path="res://Scenes/player/sprites/Heart.png" id="7_seir3"]
+[ext_resource type="Texture2D" uid="uid://byvo3oychqwb1" path="res://Scenes/player/sprites/speed.png" id="8_lfthm"]
+[ext_resource type="Texture2D" uid="uid://ds7epv7gu4ykg" path="res://Scenes/player/sprites/anim.png" id="9_alnas"]
+[ext_resource type="Texture2D" uid="uid://jh7t0qka183m" path="res://Scenes/player/sprites/anim_n.png" id="10_645cb"]
+[ext_resource type="Texture2D" uid="uid://84j7qw6fvns2" path="res://Scenes/player/sprites/Gun.png" id="11_8tv3i"]
+[ext_resource type="Texture2D" uid="uid://du7r1iepdi80n" path="res://Scenes/player/sprites/Gun_n.png" id="12_3vhrp"]
+[ext_resource type="Texture2D" uid="uid://dg57y76jx6yvt" path="res://extra/Debug_sprites/256.png" id="13_xcyuf"]
+[ext_resource type="Texture2D" uid="uid://bjgmxjyt0ptld" path="res://assets/sprites/bg_n.png" id="17_sbdko"]
+[ext_resource type="Texture2D" uid="uid://cdeojpvwewibc" path="res://Resources/themes/light.tres" id="19_82dib"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wkilu"]
+shader = ExtResource("3_82dib")
+shader_parameter/Line_Smoothness = 0.10000000149012
+shader_parameter/Line_Width = 0.400000019
+shader_parameter/Brightness = 3.0
+shader_parameter/Rotation_deg = 30.0
+shader_parameter/Distortion = 1.0
+shader_parameter/Speed = 1.0
+shader_parameter/Position = 0.0
+shader_parameter/Position_Min = 0.25
+shader_parameter/Position_Max = 0.5
+shader_parameter/Alpha = 0.90000004275
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_m2eqd"]
+diffuse_texture = ExtResource("4_sbdko")
+normal_texture = ExtResource("5_hndew")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_sljom"]
+diffuse_texture = ExtResource("9_alnas")
+normal_texture = ExtResource("10_645cb")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_j7rq2"]
+diffuse_texture = ExtResource("11_8tv3i")
+normal_texture = ExtResource("12_3vhrp")
+
+[sub_resource type="Gradient" id="Gradient_1bvp3"]
+offsets = PackedFloat32Array(0, 0.28696236, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g0a0m"]
+gradient = SubResource("Gradient_1bvp3")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.3, 0.2)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cxryh"]
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-modulate_color = Color(0.81, 0.567, 0.567, 1)
+texture = ExtResource("17_sbdko")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(0.58, 0.1682, 0.38096344, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fd5jd"]
+texture = ExtResource("6_7dqdx")
+texture_region_size = Vector2i(160, 160)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_htjxr"]
+tile_size = Vector2i(160, 160)
+sources/0 = SubResource("TileSetAtlasSource_fd5jd")
+
+[sub_resource type="Environment" id="Environment_60vhg"]
+background_mode = 3
+tonemap_mode = 3
+tonemap_white = 6.0
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 4.0
+glow_blend_mode = 0
+glow_hdr_threshold = 0.6
+glow_hdr_scale = 1.0
+glow_hdr_luminance_cap = 0.1
+adjustment_enabled = true
+adjustment_brightness = 0.7
+adjustment_contrast = 1.1
+adjustment_saturation = 1.2
 
 [node name="MainMenu" type="Node2D" unique_id=1335721075]
 script = ExtResource("1_g4g8o")
 
+[node name="ability tracker" type="Node2D" parent="." unique_id=1314921428]
+position = Vector2(584, 440)
+rotation = 1.5707964
+script = ExtResource("2_60vhg")
+fade_time = 0.25
+
+[node name="stun_node" type="Node2D" parent="ability tracker" unique_id=1025403763]
+
+[node name="explode_node" type="Node2D" parent="ability tracker" unique_id=803588503]
+
+[node name="armour_node" type="Node2D" parent="ability tracker" unique_id=108987424]
+
+[node name="Sprite2D" type="Sprite2D" parent="ability tracker/armour_node" unique_id=100995370]
+material = SubResource("ShaderMaterial_wkilu")
+scale = Vector2(1.2, 1.2)
+texture = SubResource("CanvasTexture_m2eqd")
+
+[node name="attract_node" type="Node2D" parent="ability tracker" unique_id=547958674]
+
+[node name="Sprite2D" type="Sprite2D" parent="ability tracker/attract_node" unique_id=965046527]
+modulate = Color(1, 0, 0, 0.28235295)
+texture = ExtResource("6_s6eqb")
+
+[node name="ultimate_node" type="Node2D" parent="ability tracker" unique_id=1524365302]
+
+[node name="mult_multiplier_node" type="Node2D" parent="ability tracker" unique_id=1313346283]
+position = Vector2(-71.99999, 208)
+
+[node name="Sprite2D2" type="Sprite2D" parent="ability tracker/mult_multiplier_node" unique_id=1011114504]
+position = Vector2(-16, 16)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_seir3")
+
+[node name="speed_node" type="Node2D" parent="ability tracker" unique_id=940425849]
+
+[node name="Sprite2D" type="Sprite2D" parent="ability tracker/speed_node" unique_id=1301331064]
+position = Vector2(0, -8)
+rotation = -0.7853982
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_lfthm")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=274867221]
+position = Vector2(584, 440)
+rotation = 1.5707964
+texture = SubResource("CanvasTexture_sljom")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
+
+[node name="Gun" type="Sprite2D" parent="Sprite" unique_id=108399871]
+rotation = 1.5707964
+scale = Vector2(1.5, 1.5000002)
+texture = SubResource("CanvasTexture_j7rq2")
+offset = Vector2(0, -10.666668)
+
+[node name="PointLight2D2" type="PointLight2D" parent="Sprite/Gun" unique_id=732500826]
+position = Vector2(-1.5523867e-05, -133.33331)
+rotation = 0.7853981
+scale = Vector2(0.99999994, 0.99999994)
+energy = 1.2
+texture = ExtResource("13_xcyuf")
+texture_scale = 0.6
+
+[node name="PointLight2D" type="PointLight2D" parent="Sprite/Gun" unique_id=1694462023]
+position = Vector2(-9.96088e-06, -213.33331)
+energy = 5.0
+texture = SubResource("GradientTexture2D_g0a0m")
+texture_scale = 7.0
+
+[node name="Camera2D" type="Camera2D" parent="Sprite/Gun" unique_id=1445519598]
+position = Vector2(0, 64)
+rotation = 9.424778
+ignore_rotation = false
+zoom = Vector2(0.8, 0.8)
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+rotation_smoothing_enabled = true
+rotation_smoothing_speed = 0.1
+
 [node name="TextureButton" type="TextureButton" parent="." unique_id=966901388]
-offset_left = 88.0
-offset_top = 298.0
-offset_right = 408.0
-offset_bottom = 362.0
+offset_left = -79.999985
+offset_top = 288.0
+offset_right = 240.00002
+offset_bottom = 352.0
+scale = Vector2(1.3379713, 1.3379713)
 theme = ExtResource("1_e8hy2")
 texture_normal = ExtResource("2_g4g8o")
 texture_hover = ExtResource("3_ycs4l")
@@ -34,27 +189,6 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 256
 theme_override_font_sizes/font_size = 75
 text = "Play"
-
-[node name="TextureButton2" type="TextureButton" parent="." unique_id=1894591642]
-offset_left = 88.0
-offset_top = 402.0
-offset_right = 408.0
-offset_bottom = 466.0
-theme = ExtResource("1_e8hy2")
-texture_normal = ExtResource("2_g4g8o")
-texture_hover = ExtResource("3_ycs4l")
-
-[node name="title2" type="Label" parent="TextureButton2" unique_id=122207599]
-layout_mode = 0
-offset_left = 72.0
-offset_top = 15.9999695
-offset_right = 244.0
-offset_bottom = 60.99997
-theme = ExtResource("1_e8hy2")
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 256
-theme_override_font_sizes/font_size = 70
-text = "How to play"
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1503495370]
 offset_left = 16.0
@@ -76,7 +210,6 @@ size = Vector2i(394, 640)
 visible = true
 wrap_controls = false
 transient_to_focused = true
-always_on_top = true
 transparent = false
 theme_override_styles/panel = SubResource("StyleBoxTexture_cxryh")
 script = ExtResource("4_7dqdx")
@@ -89,8 +222,7 @@ bus = &"SFX"
 layout_mode = 3
 anchor_right = 1.0
 anchor_bottom = 0.65000004
-offset_right = 394.0
-offset_bottom = 640.0
+offset_bottom = 223.99997
 grow_horizontal = 2
 grow_vertical = 2
 layout_direction = 4
@@ -183,11 +315,11 @@ text = "SFX"
 [node name="Node2D" type="Node2D" parent="." unique_id=68676690]
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Node2D" unique_id=555649329]
-offset_left = 48.0
-offset_top = 552.0
-offset_right = 288.0
-offset_bottom = 748.0
-scale = Vector2(0.6580132, 0.6580132)
+offset_left = -168.0
+offset_top = 504.00003
+offset_right = 72.0
+offset_bottom = 700.0
+scale = Vector2(1.4170619, 1.4170619)
 theme = ExtResource("1_e8hy2")
 bbcode_enabled = true
 text = "[font_size=22][table=3]
@@ -207,8 +339,24 @@ autowrap_mode = 1
 offset_right = 40.0
 offset_bottom = 40.0
 
+[node name="TileMap" type="TileMap" parent="." unique_id=1030188012]
+z_index = -20
+z_as_relative = false
+tile_set = SubResource("TileSet_htjxr")
+format = 2
+layer_0/tile_data = PackedInt32Array(-131076, 0, 0, -65540, 0, 0, -4, 0, 0, 65532, 0, 0, 131068, 0, 0, 196604, 0, 0, -131075, 0, 0, -65539, 0, 0, -3, 0, 0, 65533, 0, 0, 131069, 0, 0, 196605, 0, 0, -131074, 0, 0, -65538, 0, 0, -2, 0, 0, 65534, 0, 0, 131070, 0, 0, 196606, 0, 0, -131073, 0, 0, -65537, 0, 0, -1, 0, 0, 65535, 0, 0, 131071, 0, 0, 196607, 0, 0, -196608, 0, 0, -131072, 0, 0, -65536, 0, 0, 0, 0, 0, 65536, 0, 0, 131072, 0, 0, -196607, 0, 0, -131071, 0, 0, -65535, 0, 0, 1, 0, 0, 65537, 0, 0, 131073, 0, 0, -196606, 0, 0, -131070, 0, 0, -65534, 0, 0, 2, 0, 0, 65538, 0, 0, 131074, 0, 0, -196605, 0, 0, -131069, 0, 0, -65533, 0, 0, 3, 0, 0, 65539, 0, 0, 131075, 0, 0, -131077, 0, 0, -65541, 0, 0, -5, 0, 0, 65531, 0, 0, 131067, 0, 0, 196603, 0, 0, -196604, 0, 0, -131068, 0, 0, -65532, 0, 0, 4, 0, 0, 65540, 0, 0, 131076, 0, 0, -196614, 0, 0, -131078, 0, 0, -65542, 0, 0, -6, 0, 0, 65530, 0, 0, 131066, 0, 0, 196602, 0, 0, 262138, 0, 0, -196613, 0, 0, 262139, 0, 0, -196612, 0, 0, 262140, 0, 0, -196611, 0, 0, 262141, 0, 0, -196610, 0, 0, 262142, 0, 0, -196609, 0, 0, 262143, 0, 0, -262144, 0, 0, 196608, 0, 0, -262143, 0, 0, 196609, 0, 0, -262142, 0, 0, 196610, 0, 0, -262141, 0, 0, 196611, 0, 0, -262140, 0, 0, 196612, 0, 0, -262139, 0, 0, -196603, 0, 0, -131067, 0, 0, -65531, 0, 0, 5, 0, 0, 65541, 0, 0, 131077, 0, 0, 196613, 0, 0, 327674, 0, 0, 393210, 0, 0, 458746, 0, 0, 327675, 0, 0, 393211, 0, 0, 458747, 0, 0, 327676, 0, 0, 393212, 0, 0, 458748, 0, 0, 327677, 0, 0, 393213, 0, 0, 458749, 0, 0, 393214, 0, 0, 458750, 0, 0, 393215, 0, 0, 458751, 0, 0, 262144, 0, 0, 327680, 0, 0, 393216, 0, 0, 262145, 0, 0, 327681, 0, 0, 393217, 0, 0, 262146, 0, 0, 327682, 0, 0, 393218, 0, 0, 262147, 0, 0, 327683, 0, 0, 393219, 0, 0, 262148, 0, 0, 327684, 0, 0, 393220, 0, 0, 262149, 0, 0, 327685, 0, 0, 393221, 0, 0, -393222, 0, 0, -327686, 0, 0, -262150, 0, 0, -393221, 0, 0, -327685, 0, 0, -262149, 0, 0, -393220, 0, 0, -327684, 0, 0, -262148, 0, 0, -393219, 0, 0, -327683, 0, 0, -262147, 0, 0, -393218, 0, 0, -327682, 0, 0, -262146, 0, 0, -393217, 0, 0, -327681, 0, 0, -262145, 0, 0, -458752, 0, 0, -393216, 0, 0, -327680, 0, 0, -458751, 0, 0, -393215, 0, 0, -327679, 0, 0, -458750, 0, 0, -393214, 0, 0, -327678, 0, 0, -458749, 0, 0, -393213, 0, 0, -327677, 0, 0, -458748, 0, 0, -393212, 0, 0, -327676, 0, 0, -458747, 0, 0, -393211, 0, 0, -327675, 0, 0, -393224, 0, 0, -327688, 0, 0, -262152, 0, 0, -196616, 0, 0, -131080, 0, 0, -65544, 0, 0, -8, 0, 0, 65528, 0, 0, 131064, 0, 0, 196600, 0, 0, 262136, 0, 0, 327672, 0, 0, 393208, 0, 0, 458744, 0, 0, -393223, 0, 0, -327687, 0, 0, -262151, 0, 0, -196615, 0, 0, -131079, 0, 0, -65543, 0, 0, -7, 0, 0, 65529, 0, 0, 131065, 0, 0, 196601, 0, 0, 262137, 0, 0, 327673, 0, 0, 393209, 0, 0, 458745, 0, 0, 327678, 0, 0, 327679, 0, 0, -458746, 0, 0, -393210, 0, 0, -327674, 0, 0, -262138, 0, 0, -196602, 0, 0, -131066, 0, 0, -65530, 0, 0, 6, 0, 0, 65542, 0, 0, 131078, 0, 0, 196614, 0, 0, 262150, 0, 0, 327686, 0, 0, 393222, 0, 0, -458745, 0, 0, -393209, 0, 0, -327673, 0, 0, -262137, 0, 0, -196601, 0, 0, -131065, 0, 0, -65529, 0, 0, 7, 0, 0, 65543, 0, 0, 131079, 0, 0, 196615, 0, 0, 262151, 0, 0, 327687, 0, 0, 393223, 0, 0, 524280, 0, 0, 524281, 0, 0, 524282, 0, 0, 524283, 0, 0, 524284, 0, 0, 524285, 0, 0, 524286, 0, 0, 524287, 0, 0, 458752, 0, 0, 458753, 0, 0, 458754, 0, 0, 458755, 0, 0, 458756, 0, 0, 458757, 0, 0, 458758, 0, 0, 458759, 0, 0, -458760, 0, 0, -458759, 0, 0, -458758, 0, 0, -458757, 0, 0, -458756, 0, 0, -458755, 0, 0, -458754, 0, 0, -458753, 0, 0, -524288, 0, 0, -524287, 0, 0, -524286, 0, 0, -524285, 0, 0, -524284, 0, 0, -524283, 0, 0, -524282, 0, 0, -524281, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=997845846]
+environment = SubResource("Environment_60vhg")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1651690303]
+position = Vector2(528, 288)
+color = Color(1, 1, 1, 0.11372549)
+energy = 11.55
+texture = ExtResource("19_82dib")
+texture_scale = 33.73
+
 [connection signal="button_up" from="TextureButton" to="." method="_on_texture_button_button_up"]
-[connection signal="button_up" from="TextureButton2" to="." method="_on_texture_button_2_button_up"]
 [connection signal="value_changed" from="Pause_menu/Control/Master" to="Pause_menu" method="_on_master_value_changed"]
 [connection signal="value_changed" from="Pause_menu/Control/music" to="Pause_menu" method="_on_music_value_changed"]
 [connection signal="drag_ended" from="Pause_menu/Control/SFX" to="Pause_menu" method="_on_sfx_drag_ended"]

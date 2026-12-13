@@ -1,19 +1,18 @@
 extends Node
 
 class_name player_abilities
-@onready var player_movement: player_movement = $"../player_movement"
 
 @onready var _player: player= $".."
 @onready var sprite: Sprite2D = $"../Sprite"
 @onready var collision: CollisionShape2D = $"../Collision"
-@onready var ability_tracker: ability_tracker= $"../ability tracker"
+@onready var _ability_tracker: ability_tracker= $"../ability tracker"
 
 
 @export var speed:= ["speed",2,3,15]
 @export var mult_multiplier := ["mult_multiplier",-3,2,6]
 @export var armour := ["armour",3,true,7]
 @export var attract := ["attract",-3,2,8]
-@export var stun := ["stun",2,1]
+@export var stun := ["stun",1,1]
 @export var explode := ["explode",5,1]
 @export var stun_scene := preload("res://Scenes/player/scenes/stun.tscn")
 @export var explode_scene := preload("res://Scenes/player/scenes/explode.tscn")
@@ -25,32 +24,33 @@ func _ready() -> void:
 
 func apply_ability(type:String,cost:int,
 multiplier:float = 1,time:float = 0.0 ,target:player = _player,type2:String =""):
-	if ability_tracker.get(type) == true:
+	if _ability_tracker.get(type) == true:
 		return
 	if G.mult < cost:
 		print("non_allowed")
 		return
+	Audio.play_sfx("res://assets/audio/sfx/blipSelect.wav")
 	G.mult -= cost
-	
+	G.shake_camera()
 	if type == "speed":
 		set_player_value(type,multiplier,time)
-		ability_tracker.show_ability(type,time)
+		_ability_tracker.show_ability(type,time)
 	
 	if type == "mult_multiplier":
 		set_player_value("speed",1/multiplier,time)
 		G.health += 5
-		ability_tracker.show_ability(type,time)
+		_ability_tracker.show_ability(type,time)
 		_player.mult_multiplier = multiplier
-		await get_tree().create_timer(time)
+		await get_tree().create_timer(time).timeout
 		_player.mult_multiplier = 1
 	
 	if type == "armour":
 		set_player_value("invincibility",true,time)
-		ability_tracker.show_ability(type,time)
+		_ability_tracker.show_ability(type,time)
 	
 	if type == "attract":
 		G.enemy_speed_multiplier = multiplier 
-		ability_tracker.show_ability(type,time)
+		_ability_tracker.show_ability(type,time)
 		await get_tree().create_timer(time).timeout
 		G.enemy_speed_multiplier = 1
 	
@@ -60,6 +60,7 @@ multiplier:float = 1,time:float = 0.0 ,target:player = _player,type2:String ="")
 		stun_object.global_position = _player.global_position
 	
 	if type == "explode":
+		G.shake_camera(30,0.4)
 		var explode_object = explode_scene.instantiate()
 		get_parent().add_sibling(explode_object)
 		explode_object.global_position = _player.global_position
@@ -92,14 +93,19 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("4"):
 		apply_ability.callv(attract)
 	if Input.is_action_just_pressed("1"):
+		Audio.play_sfx("res://assets/audio/sfx/explosion.wav")
 		apply_ability.callv(stun)
 	if Input.is_action_just_pressed("2"):
+		Audio.play_sfx("res://assets/audio/sfx/explosion.wav")
 		apply_ability.callv(explode)
 	if Input.is_action_just_pressed("ultimate"):
+		
 		if G.mult < 11:
 			print("non_allowed")
 			return
 		G.mult -= 11
+		Audio.play_sfx("res://assets/audio/sfx/blipSelect.wav")
+		G.shake_camera(10,10)
 		G.enemy_speed_multiplier = 0.5
 		set_player_value("speed",10,10)
 		set_player_value("knockback",10,10)

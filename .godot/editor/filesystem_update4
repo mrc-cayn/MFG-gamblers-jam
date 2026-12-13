@@ -19,3 +19,16 @@ res://managers/Scene/scene_manager.gd
 res://Scenes/Menu's/Main_menu/main_menu.gd
 res://win_screen.tscn
 res://main.tscn
+res://tile_map.gd
+res://Scenes/enimies/scenes/enemy_movement.gd
+res://Scenes/enimies/scenes/enemy_attack_1.gd
+res://Scenes/player/scenes/ablities.gd
+res://globals/mult.gd
+res://Scenes/player/scenes/player.gd
+res://managers/Audio/audio.tscn
+res://Scenes/player/scenes/explode.tscn
+res://damage_area.gd
+res://Scenes/enimies/scenes/enemy_1.tscn
+res://managers/Audio/audio.gd
+res://enemy.gd
+res://Scenes/spawner/spawner.tscn

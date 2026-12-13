@@ -154,9 +154,7 @@ adjustment_saturation = 1.2
 
 [node name="Global" type="Node" unique_id=1212596302]
 script = ExtResource("1_mqaw6")
-mult_cooldown = null
-health = null
-enemy_speed_multiplier = null
+health = 22
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=160111912]
 
@@ -219,7 +217,7 @@ offset_left = 80.0
 offset_top = 16.0
 offset_right = 320.0
 offset_bottom = 40.0
-max_value = 11.0
+max_value = 22.0
 value = 11.0
 texture_under = ExtResource("4_ltp0y")
 texture_progress = SubResource("GradientTexture2D_gopdk")
@@ -256,7 +254,7 @@ texture_under = ExtResource("4_ltp0y")
 texture_progress = SubResource("GradientTexture2D_gopdk")
 
 [node name="Timer" type="Timer" parent="UI/time_left" unique_id=1471091115]
-wait_time = 60.0
+wait_time = 40.0
 autostart = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="UI" unique_id=1198542729]
@@ -274,9 +272,9 @@ text = "[font_size=22][table=3]
 [cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]E[rb][/color][/b][/center][/cell][cell bg=#00000059 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Temp Speed Up[/color][/cell][cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-2 mult[/color][/b][/right][/cell]
 [cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]Q[rb][/color][/b][/center][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Slow Gain[/color][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][right][b][color=#29adff]+3 mult[/color][/b][/right][/cell]
 [cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]1[rb][/color][/b][/center][/cell][cell bg=#00000059 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Stun[/color][/cell][cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-1 mult[/color][/b][/right][/cell]
-[cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]2[rb][/color][/b][/center][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Explode[/color][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-3 mult[/color][/b][/right][/cell]
-[cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]3[rb][/color][/b][/center][/cell][cell bg=#00000059 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Armor[/color][/cell][cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-2 mult[/color][/b][/right][/cell]
-[cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]4[rb][/color][/b][/center][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Attract[/color][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][right][b][color=#29adff]+4 mult[/color][/b][/right][/cell]
+[cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]2[rb][/color][/b][/center][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Explode[/color][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-5 mult[/color][/b][/right][/cell]
+[cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]3[rb][/color][/b][/center][/cell][cell bg=#00000059 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Armor[/color][/cell][cell bg=#00000059 border=#1d2b5380 padding=12,5,12,5][right][b][color=#ff004d]-3 mult[/color][/b][/right][/cell]
+[cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][center][b][color=#29adff][lb]4[rb][/color][/b][/center][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=16,5,20,5][color=#fff1e8]Attract[/color][/cell][cell bg=#1d2b5359 border=#1d2b5380 padding=12,5,12,5][right][b][color=#29adff]+3 mult[/color][/b][/right][/cell]
 [cell bg=#00000073 border=#ff004d99 padding=12,6,12,6][center][b][color=#ff004d][lb]U[rb][/color][/b][/center][/cell][cell bg=#00000073 border=#ff004d99 padding=16,6,20,6][b][color=#ffffff]Ultimate[/color][/b][/cell][cell bg=#00000073 border=#ff004d99 padding=12,6,12,6][right][b][color=#ff004d]-11 mult[/color][/b][/right][/cell]
 [/table][/font_size]"
 fit_content = true

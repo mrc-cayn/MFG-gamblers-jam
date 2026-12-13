@@ -19,7 +19,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Gamblers game jam"
-run/main_scene="uid://cspyvje8po63w"
+run/main_scene="uid://c3260qhbd047r"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

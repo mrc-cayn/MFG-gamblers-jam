@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 class_name player
-@onready var player_movement: player_movement = $player_movement
+@onready var _player_movement: player_movement = $player_movement
 @onready var ablities: player_abilities = $ablities
 
 @export var knockback := 1.3
@@ -21,13 +21,14 @@ func damage(amount : int):
 
 func  _process(delta: float) -> void:
 	G.mult_cooldown = t_mult_cooldown/mult_multiplier
-	player_movement.speed = speed
+	_player_movement.speed = speed
 
 
 func _on_damage_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemy") == false:
 		return
 	var _enemy: enemy = body
+	G.shake_camera(15)
 	var dir := global_position.direction_to(_enemy.global_position)
 	var tween = get_tree().create_tween()
 	tween.set_ease(Tween.EASE_OUT)

@@ -12,9 +12,12 @@ func change_scene(target_uid):
 	print("changing scene to "," ",target_uid," ",current_scene_path)
 
 func update_current_scene():
-	var a := 0.1
-	#a ++ = a
-	get_tree().change_scene_to_file(current_scene_path)
+	if current_scene_path == get_tree().current_scene.scene_file_path:
+		get_tree().reload_current_scene()
+		G.health = 22
+	else:
+		get_tree().change_scene_to_file(current_scene_path)
+	Engine.time_scale = 1
 	self.emit_signal("scene_changed")
 
 

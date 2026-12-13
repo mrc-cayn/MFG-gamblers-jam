@@ -10,12 +10,16 @@ extends PopupPanel
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	self.visible = false
+	if Scene_manager.current_scene_path != "res://Scenes/Menu's/Main_menu/main_menu.tscn":
+		self.visible = false
+	
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	if Scene_manager.current_scene_path == "res://Scenes/Menu's/Main_menu/main_menu.tscn":
+		visible = true
 	if texture_button_2 == null:
 		return
 	if texture_button_2.button_pressed:

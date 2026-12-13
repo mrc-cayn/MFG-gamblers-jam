@@ -1,6 +1,5 @@
 extends Node
 
-@onready var mult_value: RichTextLabel = $mult_value
 @onready var mult: RichTextLabel = $mult
 @onready var mult_timer: Timer = $mult_timer
 @onready var mult_bar: TextureProgressBar = $MultBar

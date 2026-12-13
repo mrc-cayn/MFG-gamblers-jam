@@ -39,6 +39,7 @@ func _process(delta: float) -> void:
 	pass
 
 func die():
+	Audio.play_sfx("res://assets/audio/sfx/enemy_die.wav")
 	gpu_particles_2d.emitting = true
 	gpu_particles_2d.reparent(get_parent())
 	queue_free()
