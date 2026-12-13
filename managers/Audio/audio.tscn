@@ -6,7 +6,8 @@
 [node name="Audio" type="Node" unique_id=2119929751]
 script = ExtResource("1_vfehe")
 
-[node name="music" type="AudioStreamPlayer2D" parent="." unique_id=460758120]
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1885840090]
 stream = ExtResource("2_cjge1")
 volume_db = 15.0
 autoplay = true
+bus = &"Music"

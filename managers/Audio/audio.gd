@@ -1,5 +1,8 @@
 extends Node
-@onready var music: AudioStreamPlayer2D = $music
+@onready var music: AudioStreamPlayer = $music
+
+func _ready() -> void:
+	music_fade(music,15,5)
 
 func play_music(music_path : String):
 	var new_music := load(music_path)
@@ -22,6 +25,7 @@ func play_sfx(path: String, volume_db: float = 0.0) -> void:
 	if not stream:
 		return
 	var _player := AudioStreamPlayer.new()
+	_player.bus = AudioServer.get_bus_name(1)
 	_player.stream = stream
 	_player.volume_db = volume_db
 	add_child(_player)

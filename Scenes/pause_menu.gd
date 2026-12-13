@@ -18,17 +18,17 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Scene_manager.current_scene_path == "res://Scenes/Menu's/Main_menu/main_menu.tscn":
-		visible = true
 	if texture_button_2 == null:
 		return
 	if texture_button_2.button_pressed:
 		self.visible = false
+		Engine.time_scale = 1
 	if texture_button == null:
 		return
 	if texture_button.button_pressed:
 		Scene_manager.change_scene("res://Scenes/Menu's/Main_menu/main_menu.tscn")
 		self.visible = false
+		Engine.time_scale = 1
 	pass
 
 

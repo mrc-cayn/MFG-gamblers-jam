@@ -106,13 +106,13 @@ func _process(delta: float) -> void:
 		G.mult -= 11
 		Audio.play_sfx("res://assets/audio/sfx/blipSelect.wav")
 		G.shake_camera(10,10)
-		G.enemy_speed_multiplier = 0.5
-		set_player_value("speed",10,10)
+		G.enemy_speed_multiplier = 0.2
+		
 		set_player_value("knockback",10,10)
 		set_player_value("invincibility",true,10)
 		for x in range(20):
 			
-			set_player_value("speed",10,10)
+			_player.speed = 1600
 			await get_tree().create_timer(0.1).timeout
 			var stun_object:aoe_attack = stun_scene.instantiate()
 			get_parent().add_sibling(stun_object)
@@ -121,6 +121,7 @@ func _process(delta: float) -> void:
 			var explode_object = explode_scene.instantiate()
 			get_parent().add_sibling(explode_object)
 			explode_object.global_position = _player.global_position
+		_player.speed = 160
 		G.enemy_speed_multiplier = 1
 		pass
 	pass

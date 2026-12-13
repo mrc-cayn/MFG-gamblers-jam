@@ -44,6 +44,7 @@ func _process(delta: float) -> void:
 		ui.visible = true
 	#print(G.world_environment.environment.adjustment_saturation)
 	health = min(22,health)
+	health = max(0,health)
 	mult = min(11,mult)
 	
 	if Input.is_action_just_pressed("escape"):

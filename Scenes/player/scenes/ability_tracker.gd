@@ -1,7 +1,7 @@
 extends Node2D
 
 class_name  ability_tracker
-@export var fade_time := 0.2
+@export var fade_time := 0.05
 
 @export var speed := false
 @export var mult_multiplier := false 

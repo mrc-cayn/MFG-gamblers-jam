@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797144011
+::res://::1797160023
 damage_area.gd::GDScript::3269314976652383872::1797143953::0::1::::damage_area<>Area2D<><>0<>0<><>::
 default_bus_layout.tres::AudioBusLayout::4779443505781331424::1797144011::0::1::::<><><>0<>0<><>::
 enemy.gd::GDScript::9168465814355511338::1797143721::0::1::::enemy<>CharacterBody2D<><>0<>0<><>::
@@ -36,7 +36,7 @@ README.md::TextFile::-1::1796629506::0::1::::<><><>0<>0<><>::
 utils.gd::GDScript::5251015809120159908::1796629506::0::1::::<>RefCounted<><>0<>0<><>::
 ::res://assets/::1796634435
 ::res://assets/audio/::1797132487
-::res://assets/audio/music/::1797132488
+::res://assets/audio/music/::1797144973
 BeepBox-Song.wav::AudioStreamWAV::5306269955939175845::1797132479::1797144973::1::::<><><>0<>0<>4fe679f4060f3d76ceda7ccfabed9b13<>res://.godot/imported/BeepBox-Song.wav-ffa2de31fda383607dab671b16dd0672.sample::
 ::res://assets/audio/sfx/::1797143565
 blipSelect.wav::AudioStreamWAV::5091337184534466145::1797143564::1797143565::1::::<><><>0<>0<>a64009337c23181609699a4da9986569<>res://.godot/imported/blipSelect.wav-14b602475caee095a28454cfec7fd84a.sample::
@@ -67,9 +67,9 @@ health.gd::GDScript::1538370539298895729::1796790955::0::1::::<>Node2D<><>0<>0<>
 mult.gd::GDScript::6006361444908000705::1797141848::0::1::::<>Node<><>0<>0<><>::
 wave.gdshader::Shader::213950539311436807::1797082719::0::1::::<><><>0<>0<><>::
 ::res://managers/::1795154641
-::res://managers/Audio/::1797144349
+::res://managers/Audio/::1797144981
 audio.gd::GDScript::8705554186054071432::1797144349::0::1::::<>Node<><>0<>0<><>::
-audio.tscn::PackedScene::6108623536834543834::1797144348::0::1::::<><><>0<>0<><>::uid://dwbbg8u200imy::::res://managers/Audio/audio.gd
+audio.tscn::PackedScene::6108623536834543834::1797144981::0::1::::<><><>0<>0<><>::uid://dwbbg8u200imy::::res://managers/Audio/audio.gd<>uid://chunqxrcfvcqf::::res://assets/audio/music/BeepBox-Song.wav
 ::res://managers/debug/::1795154641
 debug.gd.gd::GDScript::5920265852625096232::1778767502::0::1::::<>Node<><>0<>0<><>::
 debug.tscn::PackedScene::5357641576463007424::1778767602::0::1::::<><><>0<>0<><>::uid://cql26cfmdans7::::res://managers/debug/debug.gd.gd
@@ -123,7 +123,7 @@ shine.gdshader::Shader::6709835649489361790::1797082719::0::1::::<><><>0<>0<><>:
 stun.gd::GDScript::4850773880253488834::1797053444::0::1::::aoe_attack<>Area2D<><>0<>0<><>::
 stun.tscn::PackedScene::8095684855806602681::1797083961::0::1::::<><><>0<>0<><>::uid://cbd0si5hgp6h7::::res://Scenes/player/scenes/stun.gd<>uid://d2k1b10h3da5e::::res://Scenes/template/scenes/damage_area.tscn<>uid://rsupbq4fxwyl::::res://Scenes/player/sprites/stun.png
 ::res://Scenes/player/scripts/::1778561303
-::res://Scenes/player/sprites/::1797085045
+::res://Scenes/player/sprites/::1797145117
 anim.png::CompressedTexture2D::8488992132298039714::1796723452::1796723453::1::::<><><>0<>0<>82e423bc731638a23591c94e5d1a028a<>res://.godot/imported/anim.png-f148055d338f51c0711e60b86adf8b6e.ctex::
 anim_n.png::CompressedTexture2D::648128449129469272::1796723803::1796723804::1::::<><><>0<>0<>dd3377de2396cc1d7d34fcedae705951<>res://.godot/imported/anim_n.png-f45f00d646e4830c0ac1052399f872c2.ctex::
 barrier.png::CompressedTexture2D::3711588314960457881::1796793400::1796793401::1::::<><><>0<>0<>da9ada5ff84e96c70591859dc8d2fcf5<>res://.godot/imported/barrier.png-10b1fddfa8a23db96f837a7a011d05f0.ctex::

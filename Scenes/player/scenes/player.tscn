@@ -137,7 +137,7 @@ _data = {
 
 [node name="player" type="CharacterBody2D" unique_id=561864263 groups=["player"]]
 script = ExtResource("1_o5yj7")
-knockback = 0.5
+knockback = 480.0
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=274867221]
 texture = SubResource("CanvasTexture_sljom")
