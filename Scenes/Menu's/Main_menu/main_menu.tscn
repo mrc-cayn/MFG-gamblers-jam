@@ -313,6 +313,8 @@ theme_override_font_sizes/font_size = 72
 text = "SFX"
 
 [node name="Node2D" type="Node2D" parent="." unique_id=68676690]
+position = Vector2(1000, -488.00003)
+scale = Vector2(1.465984, 1.465984)
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Node2D" unique_id=555649329]
 offset_left = -168.0

@@ -15,3 +15,5 @@ res://Scenes/pause_menu.tscn
 res://Scenes/player/scenes/player.gd
 res://globals/global.tscn
 res://globals/global.gd
+res://node_2d.tscn
+res://main.tscn
